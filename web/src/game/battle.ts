@@ -38,6 +38,7 @@ export function createBattle(enemy: EnemyDefinition, options: {
   const emit = (target: BattleFeedback['target'], amount: number) => { feedback = { id: ++feedbackId, target, amount }; };
   let wasAttacked = options.wasAttacked ?? false;
   const canEscape = () => !player.cannotEscape && (config.canEscape !== false || config.canEscapeBeforeAttacked === true && !wasAttacked);
+  let coldTurns = 0, attackReduction = 0;
   let firstReaction = false, guarding = false, enemyEscaped = false;
   let peacefulTurn = 0, angryTurn = 0;
   let phase: BattlePhase = 'commands';
@@ -91,6 +92,9 @@ export function createBattle(enemy: EnemyDefinition, options: {
       lines.push(`怨念が体を蝕む…！ HPが${amount}減った！`);
     }
   }
+  function endCold(lines: string[]): void {
+    if (coldTurns > 0 && --coldTurns === 0) { attackReduction = 0; lines.push('敵を包む冷気が薄れた。'); }
+  }
   function enemyTurn(): void {
     const hpBefore = playerHp;
     const poisonedBefore = poisoned;
@@ -106,7 +110,7 @@ export function createBattle(enemy: EnemyDefinition, options: {
       if (quote) speeches.push(quote);
       if (entry.type === 'escape' && (options.random ?? Math.random)() < entry.chance) {
         phase = 'escape'; enemyEscaped = true; speech = speeches.join('\n') || null;
-        lines.push(`${config.name}は逃げてしまった！`); curseTick(lines);
+        lines.push(`${config.name}は逃げてしまった！`); curseTick(lines); endCold(lines);
         if (playerHp === 0) { phase = 'defeat'; lines.push(`${player.name}は倒れてしまった…。`); }
         text = lines.join('\n');
         if (playerHp < hpBefore) emit('player', hpBefore - playerHp);
@@ -129,7 +133,7 @@ export function createBattle(enemy: EnemyDefinition, options: {
         }
         // 魔法は敵の魔力を使い、物理防御を引かない。防御コマンドは両方に有効。
         const base = entry.type === 'magic-attack' ? Math.max(1, Math.floor((config.stats.magic ?? 0) * entry.power))
-          : Math.max(1, Math.floor(config.stats.attack * attackMultiplier * enemyAttackBoost * (entry.type === 'attack' ? entry.power : 1)) - player.stats.defense);
+          : Math.max(1, Math.floor(config.stats.attack * attackMultiplier * enemyAttackBoost * (1 - attackReduction) * (entry.type === 'attack' ? entry.power : 1)) - player.stats.defense);
         const shield = entry.type === 'magic-attack' && barrierTurns > 0 ? 1 - barrierReduction : 1;
         const damage = Math.max(1, Math.floor(base * shield * (guarding ? player.guardMultiplier : 1)));
         playerHp = Math.max(0, playerHp - damage); lines.push(`${player.name}に${damage}のダメージ！`);
@@ -149,7 +153,7 @@ export function createBattle(enemy: EnemyDefinition, options: {
       const damage = Math.min(2, playerHp);
       playerHp -= damage; lines.push(`${player.name}は毒で${damage}のダメージ！`);
     }
-    curseTick(lines);
+    curseTick(lines); endCold(lines);
     if (playerHp < hpBefore) emit('player', hpBefore - playerHp);
     phase = playerHp === 0 ? 'defeat' : 'enemy-action';
     if (phase === 'defeat') lines.push(`${player.name}は倒れてしまった…。`);
@@ -173,6 +177,8 @@ export function createBattle(enemy: EnemyDefinition, options: {
       } else damageEnemy(Math.max(1, helper.amount + (player.level ?? 1) * 2 - config.stats.defense), `${helper.name}の援護攻撃！`);
       return { ok: true, message: text };
     },
+    get coldTurns() { return coldTurns; },
+    get attackReduction() { return attackReduction; },
     get slowedTurns() { return slowedTurns; },
     get enemyAttackBoost() { return enemyAttackBoost; },
     get feedback() { return feedback; },
@@ -225,10 +231,14 @@ export function createBattle(enemy: EnemyDefinition, options: {
         const damage = Math.max(1, spellPower(skill.effect, player.stats.magic, options.random) - (skill.effect.ignoreDefense ? 0 : config.stats.defense));
         let extra='';
         if (skill.effect.drainFraction) {
-          const healed = Math.min(player.stats.hp - playerHp, Math.floor(Math.min(hpBefore, damage) * skill.effect.drainFraction));
+          const healed = Math.min(player.stats.hp - playerHp, skill.effect.drainCap ?? 9999, Math.floor(Math.min(hpBefore, damage) * skill.effect.drainFraction));
           playerHp += healed; extra += `\n命を吸収し、HPが${healed}回復した！`;
         }
-        if (skill.effect.freeze && hpBefore > damage) { stunned = true; extra += '\n敵は凍りつき、次の動きを封じられた！'; }
+        if (hpBefore > damage) {
+          if (skill.effect.attackReduction) { coldTurns = 1; attackReduction = skill.effect.attackReduction; extra += '\n冷気で敵の攻撃力が弱まった！'; }
+          const chance = skill.effect.freezeChance ?? (skill.effect.freeze ? 1 : 0);
+          if (chance > 0 && (options.random ?? Math.random)() < chance) { stunned = true; extra += '\n敵は凍りつき、次の動きを封じられた！'; }
+        }
         damageEnemy(damage, announcement, false, extra);
       }
       return { ok: true, message: text };

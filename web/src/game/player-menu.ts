@@ -1,6 +1,7 @@
 import { skillMpCost, skillMpLabel } from './skill-cost';
 import { enemyPixelSprites } from '../data/encounters/enemy-pixels';
 import { drawSprite } from '../renderer/sprite';
+import { monsterSupport } from '../data/facilities';
 import { facilityTabs, facilityRows, runFacilityAction } from './facility-menu';
 import { worldMapAnchor, paintWorldMap, mapLandmarks, mapBearing, isOverworld } from '../renderer/world-map';
 import { inferLocationName } from './location-names';
@@ -44,14 +45,14 @@ export function mountPlayerMenus(inventoryRoot: HTMLElement, shopRoot: HTMLEleme
       const key = JSON.stringify({ items, status, discovered, story: game.story, bounties: game.bounties, page, store, feedback, saveStatus: game.saveStatus, position: game.position, stageId: game.scene.id, card: game.casinoCard, mistSteps:game.mistSteps, returnPortal:game.returnPortal, mapStageId });
       if (key === snapshot && !focus) return;
       snapshot = key;
-      get('[data-menu-title]').textContent = shop ? store!.name : page === 'map' ? 'ちず' : page === 'collection' ? 'アイテムずかん' : page === 'equipment' ? 'そうび' : page === 'status' ? 'つよさ' : page === 'spells' ? 'まほう' : 'どうぐ';
+      get('[data-menu-title]').textContent = shop ? store!.name : page === 'map' ? 'ちず' : page === 'companions' ? 'なかま' : page === 'collection' ? 'アイテムずかん' : page === 'equipment' ? 'そうび' : page === 'status' ? 'つよさ' : page === 'spells' ? 'まほう' : 'どうぐ';
       get('[data-player-stats]').textContent = `${status.name}　Lv ${status.level}　${status.gold}G\n攻撃力 ${status.attack}　防御力 ${status.defense}　魔力 ${status.magic}\n経験値 ${status.experience}　${status.nextLevelExperience === null ? '最高レベル' : `次まで ${status.nextLevelExperience - status.experience}`}`;
       get('[data-menu-hp]').textContent = `HP ${status.hp} / ${status.maxHp}${status.poisoned ? '　毒' : ''}`;
       get('[data-menu-mp]').textContent = `MP ${status.mp} / ${status.maxMp}`;
       updateResourceBar(get('[data-menu-hp-bar]') as HTMLProgressElement, status.hp, status.maxHp, `${status.name}のHP`);
       updateResourceBar(get('[data-menu-mp-bar]') as HTMLProgressElement, status.mp, status.maxMp, `${status.name}のMP`);
       get(closeSelector).textContent = shop && store!.merchant === 'innkeeper' ? 'いいえ' : 'とじる';
-      const tabs = shop && facilityTabs(store!.merchant) ? facilityTabs(store!.merchant)! : shop && ['guild-master','bounty-board'].includes(store!.merchant) ? [['bounties','賞金首']] : shop && store!.merchant==='sister' ? [['pray','お祈り']] : shop && store!.merchant === 'innkeeper' ? [['buy', '宿泊']] : shop ? [['buy', '買う'], ['sell', '売る'], ...(store!.recipes?.length ? [['exchange', '素材交換']] : [])] : [['items', 'どうぐ'], ['spells', 'まほう'], ['equipment', 'そうび'], ['status', 'つよさ'], ['collection', 'ずかん'], ...(game.facilitiesEnabled ? [['map', 'ちず']] : [])];
+      const tabs = shop && facilityTabs(store!.merchant) ? facilityTabs(store!.merchant)! : shop && ['guild-master','bounty-board'].includes(store!.merchant) ? [['bounties','賞金首']] : shop && store!.merchant==='sister' ? [['pray','お祈り']] : shop && store!.merchant === 'innkeeper' ? [['buy', '宿泊']] : shop ? [['buy', '買う'], ['sell', '売る'], ...(store!.recipes?.length ? [['exchange', '素材交換']] : [])] : [['items', 'どうぐ'], ['spells', 'まほう'], ['equipment', 'そうび'], ['status', 'つよさ'], ['collection', 'ずかん'], ...(game.facilitiesEnabled ? [['map', 'ちず'], ['companions', 'なかま']] : [])];
       get('[data-player-tabs]').innerHTML = tabs.map(([id, name]) => `<button data-player-tab="${id}" aria-pressed="${id === page}">${name}</button>`).join('');
       root.querySelectorAll<HTMLButtonElement>('[data-player-tab]').forEach(tab => tab.addEventListener('click', () => {
         if (!active()) return;
@@ -86,6 +87,7 @@ export function mountPlayerMenus(inventoryRoot: HTMLElement, shopRoot: HTMLEleme
         const landmarks = mapLandmarks(anchor.scene, game.stages, game.visitedStageIds);
         rows = [`<p>現在：${html(inferLocationName(game.scene))}（${Math.floor(game.position.x/16)}, ${Math.floor(game.position.y/16)+1}）</p><div class="world-map-frame"><canvas data-world-map aria-label="${html(inferLocationName(anchor.scene))}の地図"></canvas><span class="world-map-pin" data-world-map-pin aria-label="現在地"></span></div><p>${html(inferLocationName(anchor.scene))}　北↑／東→　赤いピン：${anchor.exact ? '現在の座標' : '現在の地域の入口'}　番号：訪れた拠点</p>`, ...landmarks.map((place,index)=>`<p>${index+1}：${html(place.name)}（${place.x}, ${place.y}）　${html(mapBearing(place.x,place.y,anchor.x,anchor.y))}</p>`), button('map-stage','大陸の全景',-1), ...game.stages.filter(stage=>game.visitedStageIds.includes(stage.id)&&(isOverworld(stage)||stage.id===game.scene.id)).map(stage=>button('map-stage',`${stage.id===game.scene.id?'現在の場所：':'全景：'}${inferLocationName(stage)}`,stage.id))];
       }
+      else if (!shop && page === 'companions') rows = facilityRows(game,'corral-keeper','corral',button)!;
       else if(shop && ['guild-master','bounty-board'].includes(store!.merchant)) rows=game.bounties.map(bounty=>`<div class="player-item-row"><span>${html(bounty.name)}<small>生息地：${html(bounty.location)}　推奨Lv ${bounty.recommendedLevel}<br>撃破報酬 ${bounty.gold}G　報告ボーナス ${bounty.bonus}G<br>${bounty.status==='claimed'?'報告済み':bounty.status==='defeated'?'討伐済み・未報告':'未討伐'}</small></span>${store!.merchant==='guild-master'?button('claim-bounty','討伐を報告',bounty.enemyId,undefined,bounty.status!=='defeated'):''}</div>`);
       else if(shop && store!.merchant==='sister' && status.cursedEquipment.length) rows=[`<p>${html(purificationOffer)}</p>`,button('purify','はい（100G）'),button('decline-purify','いいえ'),'<p>お祓いをしなくても、毒の治療を受けられます。</p>',button('pray','毒を治療する（無料）')];
       else if(shop && store!.merchant==='sister') rows=[`<p>旅の記録：${html(game.saveStatus || '公開URLから遊ぶと、進行は自動保存されます。')}<br>お祈りで毒を治療します。</p>`,button('pray','お祈りする')];
@@ -134,7 +136,7 @@ export function mountPlayerMenus(inventoryRoot: HTMLElement, shopRoot: HTMLEleme
           const equipped = Object.values(status.equipment).includes(itemId);
           return `<div class="player-item-row"><span>${html(game.itemName(item.id))}${equipped ? '（装備中）' : ''}<small>${html(item.description)} ${comparison(item)}　装備Lv ${item.equipment!.requiredLevel ?? 1}</small></span>${button('equip', equipped ? '装備中' : '装備する', itemId, undefined, equipped)}</div>`;
         }));
-      } else rows = [`<p>基礎最大HP ${status.baseStats.hp} ＋ 装備 ${status.maxHp - status.baseStats.hp}<br>基礎最大MP ${status.baseStats.mp} ＋ 装備 ${status.maxMp - status.baseStats.mp}<br>基礎攻撃力 ${status.baseStats.attack} ＋ 装備 ${status.attack - status.baseStats.attack}<br>基礎防御力 ${status.baseStats.defense} ＋ 装備 ${status.defense - status.baseStats.defense}<br>基礎魔力 ${status.baseStats.magic} ＋ 装備 ${status.magic - status.baseStats.magic}<br>呪文MP軽減 ${status.totalMpReduction}（最低1MP）<br>会心率 ${Math.round(status.criticalChance * 100)}%　物理回避率 ${Math.round(status.evasionChance * 100)}%</p>`,
+      } else rows = [`<p>同行者：${html(status.companion === null ? 'なし' : monsterSupport(status.companion)?.name ?? 'なし')}</p>`, `<p>基礎最大HP ${status.baseStats.hp} ＋ 装備 ${status.maxHp - status.baseStats.hp}<br>基礎最大MP ${status.baseStats.mp} ＋ 装備 ${status.maxMp - status.baseStats.mp}<br>基礎攻撃力 ${status.baseStats.attack} ＋ 装備 ${status.attack - status.baseStats.attack}<br>基礎防御力 ${status.baseStats.defense} ＋ 装備 ${status.defense - status.baseStats.defense}<br>基礎魔力 ${status.baseStats.magic} ＋ 装備 ${status.magic - status.baseStats.magic}<br>呪文MP軽減 ${status.totalMpReduction}（最低1MP）<br>会心率 ${Math.round(status.criticalChance * 100)}%　物理回避率 ${Math.round(status.evasionChance * 100)}%</p>`,
         ...status.skillSchedule.map(({ id, learned }) => {
           const skill = findSkill(id)!, kind = skill.kind === 'technique' ? '特技' : '魔法';
           return learned ? `<p>${kind}：${html(skill.name)}　${skillMpLabel(skill, status.totalMpReduction)}　習得済み<small>${html(skill.description)}</small></p>`

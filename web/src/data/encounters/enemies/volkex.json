@@ -6,10 +6,10 @@
   "background": "cave",
   "family": "dragon",
   "stats": {
-    "hp": 1150,
-    "attack": 62,
+    "hp": 3000,
+    "attack": 95,
     "defense": 28,
-    "magic": 45
+    "magic": 80
   },
   "canEscape": false,
   "reward": {
@@ -27,7 +27,7 @@
       {
         "type": "magic-attack",
         "text": "ヴォルケクスの火炎ブレス！",
-        "power": 1.4
+        "power": 1.75
       },
       {
         "type": "attack",
@@ -45,7 +45,7 @@
       {
         "type": "magic-attack",
         "text": "ヴォルケクスの火炎ブレス！",
-        "power": 1.4
+        "power": 1.75
       },
       {
         "type": "attack",

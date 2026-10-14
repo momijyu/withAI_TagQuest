@@ -1468,6 +1468,10 @@ try {
       selectedGame.interact(); selectedGame.interact(); menus.reset(); menus.sync();
       assert.match(shopRoot.querySelector('[data-player-list]').innerHTML, /木の剣.*所持 1個<small>/);
       key('Escape');
+      selectedGame = createWorldGame([{ ...menuScene, entities: [{kind:'item-merchant',x:16,y:0,parameters:[]}] }],0,undefined,{player:{...playerConfig,initialItems:[{itemId:41,quantity:1}]}});
+      selectedGame.move('back');selectedGame.interact();selectedGame.interact();menus.reset();menus.sync();key('ArrowRight');
+      const sellBook=menuAction(shopRoot,'sell',41);assert.equal(sellBook.disabled,true);assert.match(shopRoot.querySelector('[data-player-list]').innerHTML,/経験値の書.*売却不可/s);
+      const bookInventory=selectedGame.inventory,bookGold=selectedGame.status.gold;await sellBook.click();assert.deepEqual(selectedGame.inventory,bookInventory);assert.equal(selectedGame.status.gold,bookGold);assert.equal(selectedGame.sell(41).ok,false);key('Escape');
       // Material exchange uses the same touch/keyboard shop menu and collection.
       selectedGame = createWorldGame([{ ...menuScene, entities: [{ kind: 'item-merchant', x: 16, y: 0, parameters: [] }] }], 0, undefined,
         { player: { ...playerConfig, initialItems: [{ itemId: 13, quantity: 2 }] } });
@@ -1580,6 +1584,7 @@ try {
       await shopRoot.querySelectorAll('[data-player-tab]').find(button=>button.dataset.playerTab==='prizes').click();
       assert.match(shopRoot.querySelector('[data-player-list]').innerHTML,/祝福の靴　800コイン/);
       assert.match(shopRoot.querySelector('[data-player-list]').innerHTML,/黄金の指輪　1000コイン/);
+      assert.match(shopRoot.querySelector('[data-player-list]').innerHTML,/経験値の書　800コイン/);
 
     } finally { Element.prototype.focus = originalFocus; }
   }
@@ -1684,7 +1689,7 @@ try {
       entities: monster.id === 2 ? [{ kind: 'loot', x: 16, y: 64, parameters: [0], itemId: 1 }] : [], encounter: { enabled: true, rate: 100, enemyId: monster.id } })));
     const monsterPage = new Element(), disposeMonster = startEditor(monsterPage, { ...characters, enemyIllustrations: illustrations });
     assert.ok(monsterPage.querySelector('#editor-encounter-enemy').querySelectorAll('option').some(option => option.value === String(monster.id)));
-    if (monster.id === 11) { monsterPage.querySelector('#editor-trial-enabled').checked = true; monsterPage.querySelector('#editor-trial-level').value = '36'; }
+    if (monster.id === 11 || monster.id >= 15) { monsterPage.querySelector('#editor-trial-enabled').checked = true; monsterPage.querySelector('#editor-trial-level').value = '99'; }
     await monsterPage.querySelector('#editor-play').click();
     const view = monsterPage.querySelector('#editor-play-view'), fight = view.querySelector('[data-play-battle]');
     if (monster.id === 2) await view.querySelector('[data-play-advance]').click();
@@ -1872,6 +1877,43 @@ try {
   }
   const { createBattle: createBattleBase } = await import(pathToFileURL(join(temporary, 'battleEngine.mjs')).href);
   const createBattle = (enemy, options = {}) => createBattleBase(enemy, { random: () => .5, ...options });
+  // Owned companions can be changed from the field and are named in battle.
+  {
+    const { mountPlayerMenus } = await import(pathToFileURL(join(temporary, 'playerMenus.mjs')).href);
+    const disk = new Map(), saveKey = 'tagquest.play-save.v1';
+    const storage = { getItem: key => disk.get(key) ?? null, setItem: (key, value) => disk.set(key, value), removeItem: key => disk.delete(key) };
+    const scene = { id: 0, width: 6, height: 6, spawn: { x: 16, y: 16 }, tiles: new Uint8Array(36).fill(7), entities: [{ kind: 'corral-keeper', x: 64, y: 0, parameters: [] }] };
+    let game = createWorldGame([scene], 0, () => .5, { storage });
+    game.save();
+    const saved = JSON.parse(disk.get(saveKey));
+    saved.player.monsters = [1, 3]; saved.player.companion = null;
+    disk.set(saveKey, JSON.stringify(saved));
+    game = createWorldGame([scene], 0, () => .5, { storage });
+    const menu = new Element(), shop = new Element();
+    const menus = mountPlayerMenus(menu, shop, () => game, () => true, () => menus.sync(), () => {});
+    menus.sync();
+    const tab = name => menu.querySelectorAll('[data-player-tab]').find(button => button.dataset.playerTab === name);
+    const choose = id => menu.querySelectorAll('[data-menu-action]').find(button => button.dataset.menuAction === 'companion' && Number(button.dataset.menuItem) === id);
+    await tab('status').click(); assert.match(menu.querySelector('[data-player-list]').innerHTML, /同行者：なし/);
+    await tab('companions').click();
+    assert.match(menu.querySelector('[data-player-list]').innerHTML, /リーフジェル/);
+    assert.match(menu.querySelector('[data-player-list]').innerHTML, /森オオカミ/);
+    await choose(3).click(); assert.equal(game.status.companion, 3); assert.equal(choose(3).disabled, true);
+    await tab('status').click(); assert.match(menu.querySelector('[data-player-list]').innerHTML, /同行者：森オオカミ/);
+    assert.equal(createWorldGame([scene], 0, () => .5, { storage }).status.companion, 3);
+    await tab('companions').click(); await choose(-1).click(); assert.equal(game.status.companion, null);
+    assert.equal(createWorldGame([scene], 0, () => .5, { storage }).status.companion, null);
+    const battleRoot = new Element();
+    const session = createBattle({ id: 1, name: '試験敵', characterId: 'leaf-gel', stats: { hp: 9999, attack: 1, defense: 0 }, patterns: { beforeAttacked: [{ type: 'attack', text: '反撃', power: 1 }], afterAttacked: [{ type: 'attack', text: '反撃', power: 1 }] } }, { support: { name: '森オオカミ', kind: 'attack', amount: 10 } });
+    const view = mountBattleView(battleRoot, character, () => true, () => {});
+    view.sync({ enemyId: 1, name: '試験敵', stageId: 0 }, [], session);
+    const command = () => battleRoot.querySelectorAll('[data-battle-command]').find(button => button.dataset.battleCommand === 'monster');
+    assert.equal(command().textContent, '仲間：森オオカミ'); assert.equal(command().disabled, false);
+    await command().click(); assert.equal(session.supportUsed, true);
+    await battleRoot.querySelector('[data-battle-next]').click(); await battleRoot.querySelector('[data-battle-next]').click();
+    assert.equal(command().disabled, true); assert.equal(command().textContent, '仲間：森オオカミ');
+    view.dispose();
+  }
   const healingRoot = new Element(); let herbs = 2;
   const healingSession = createBattle({ id: 0, name: '王様', characterId: 'king', stats: { hp: 30, attack: 6, defense: 0 },
     patterns: { beforeAttacked: [{ type: 'say', text: 'よく来た' }], afterAttacked: [{ type: 'attack', text: '反撃', power: 1 }] } },

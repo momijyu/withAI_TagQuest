@@ -6,8 +6,8 @@
   "background": "cave",
   "family": "insect",
   "stats": {
-    "hp": 580,
-    "attack": 42,
+    "hp": 950,
+    "attack": 54,
     "defense": 18,
     "magic": 30
   },

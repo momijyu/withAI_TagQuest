@@ -343,7 +343,7 @@ export function createWorldGame(source: readonly SceneData[], initialId: number,
       const win = high ? next > previous : next < previous; if(win) player.addCoins(facilityConfig.cardPayout);
       return {ok:true,message:`${previous} → ${next}！ ${win ? `当たり！ ${facilityConfig.cardPayout}コインの配当！` : '外れ。'}`};
     },
-    setCompanion(enemyId: number | null): ActionResult { return facilitiesEnabled && shopKind === 'corral-keeper' ? player.setCompanion(enemyId) : blocked(); },
+    setCompanion(enemyId: number | null): ActionResult { return facilitiesEnabled && !activeEncounter && !pendingEncounter && !current.message && !progressionMessage && pendingRecruit === null && (shopKind === null || shopKind === 'corral-keeper') ? player.setCompanion(enemyId) : blocked(); },
     get fortune() { return [api.story?.objective ?? '各地の人々から旅の手がかりを聞こう。', ...api.bounties.filter(bounty => bounty.status === 'active').map(bounty => `${bounty.location}：${bounty.name}（推奨Lv${bounty.recommendedLevel}）`)]; },
     get cleared() { return cleared; },
     get trueCleared() { return cleared && (defeatCounts.get(11) ?? 0) > 0; },

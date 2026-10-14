@@ -55,7 +55,8 @@
     "verify:leveling-gear": "node scripts/verify-leveling-gear.mjs",
     "verify:curses": "node scripts/verify-curses.mjs",
     "verify:save-recovery": "node scripts/verify-save-recovery.mjs",
-    "verify:saved-session": "node scripts/verify-saved-session.mjs"
+    "verify:saved-session": "node scripts/verify-saved-session.mjs",
+    "verify:combat-update": "node scripts/verify-combat-update.mjs"
   },
   "devDependencies": {
     "@tailwindcss/vite": "4.3.3",

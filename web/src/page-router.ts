@@ -1,7 +1,7 @@
 import { isGameHash, readGameHash } from './codec/nfc-url';
 import type { SceneData } from './codec/scenes';
 
-type Stop = () => void;
+type Stop = () => void | Promise<void>;
 export interface PageServices {
   loadGallery(): Promise<(isActive: () => boolean) => Promise<Stop>>;
   loadEditor(): Promise<(root: HTMLElement) => Stop>;
@@ -18,11 +18,13 @@ export function startPageRouter(pages: { gallery: HTMLElement; editor: HTMLEleme
     const turn = ++revision, hash = window.location.hash;
     const mode = isGameHash(hash) ? 'game' : hash === '#editor' ? 'editor' : 'gallery';
     const current = () => !disposed && revision === turn;
-    stopGame?.(); stopGame = undefined;
-    pages.gallery.hidden = mode !== 'gallery'; pages.editor.hidden = mode !== 'editor'; pages.game.hidden = mode !== 'game';
-    document.body.dataset.page = mode;
-    pages.status.hidden = true;
+    const previous = stopGame; stopGame = undefined;
     try {
+      await previous?.();
+      if (!current()) return;
+      pages.gallery.hidden = mode !== 'gallery'; pages.editor.hidden = mode !== 'editor'; pages.game.hidden = mode !== 'game';
+      document.body.dataset.page = mode;
+      pages.status.hidden = true;
       if (mode === 'game') {
         pages.game.replaceChildren();
         const scenes = readGameHash(hash), first = scenes.find(scene => scene.spawn);
@@ -32,7 +34,7 @@ export function startPageRouter(pages: { gallery: HTMLElement; editor: HTMLEleme
         const start = await services.loadGame();
         if (!current()) return;
         const stop = await start(screen, first, scenes, () => current() && !pages.game.hidden);
-        if (!current()) { stop(); return; }
+        if (!current()) { await stop(); return; }
         stopGame = stop;
       } else if (mode === 'editor' && !stopEditor) {
         pages.status.textContent = '読み込み中…'; pages.status.hidden = false;

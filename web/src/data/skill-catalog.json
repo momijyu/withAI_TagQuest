@@ -283,28 +283,30 @@
     "id": 21,
     "name": "ドレイン",
     "kind": "spell",
-    "description": "暗き魔力で敵の生命力を吸い取り、与えた痛みの半分を我が身の力に変える。",
+    "description": "暗き魔力で敵の生命力を吸い取り、奪った力の一部で自らの傷を癒やす。",
     "mpCost": 8,
     "learnLevel": 12,
     "effect": {
       "type": "magic-damage",
       "amount": 28,
       "magicScale": 0.7,
-      "drainFraction": 0.5
+      "drainFraction": 0.2,
+      "drainCap": 25
     }
   },
   {
     "id": 22,
     "name": "フロスト",
     "kind": "spell",
-    "description": "極寒の冷気で敵の芯まで凍てつかせ、次なる動きを封じ込める。",
+    "description": "極寒の凍気を放ち、敵の身体を芯まで冷やして次なる攻撃の威力を鈍らせる。",
     "mpCost": 12,
     "learnLevel": 22,
     "effect": {
       "type": "magic-damage",
       "amount": 45,
       "magicScale": 1,
-      "freeze": true
+      "attackReduction": 0.3,
+      "freezeChance": 0.25
     }
   },
   {

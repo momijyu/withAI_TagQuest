@@ -82,6 +82,18 @@ try {
     mounted.resolve(() => counts.galleryStops++); await flush(); assert.equal(counts.galleryStops, 1);
   }
   {
+    const {pages,counts,services}=setup(valid),mount=deferred();
+    services.loadGame=async()=>()=>mount.promise;
+    const router=startPageRouter(pages,services);await flush();window.location.hash='#editor';await router.route();
+    mount.resolve(async()=>{counts.gameStops++;});await flush();assert.equal(counts.gameStops,1,'an asynchronously started stale session releases its lock');router.dispose();
+  }
+  {
+    const {pages,counts,services}=setup(valid),release=deferred();
+    services.loadGame=async()=>()=>{counts.starts++;return counts.starts===1?()=>release.promise.then(()=>counts.gameStops++):()=>counts.gameStops++;};
+    const router=startPageRouter(pages,services);await flush();const next=router.route();await flush();assert.equal(counts.starts,1,'a new saved session waits until the old lock is released');
+    release.resolve();await next;assert.equal(counts.starts,2);assert.equal(counts.gameStops,1);router.dispose();assert.equal(counts.gameStops,2);
+  }
+  {
     // Run the real gallery drawing against IDs and canvas sizes from the actual HTML.
     // Walking controls are already exercised by verify-editor; this checks the extracted previews.
     const { startGallery } = await import(pathToFileURL(join(temp, 'gallery.mjs')));

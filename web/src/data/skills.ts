@@ -9,7 +9,7 @@ export interface SkillDefinition {
   readonly mpCost: number;
   readonly learnLevel?: number;
   readonly effect: { readonly type: 'physical-damage'; readonly power: number }
-    | ({ readonly type: 'magic-damage'; readonly ignoreDefense?: boolean; readonly drainFraction?: number; readonly freeze?: boolean } & ScaledSpell)
+    | ({ readonly type: 'magic-damage'; readonly ignoreDefense?: boolean; readonly drainFraction?: number; readonly freeze?: boolean; readonly freezeChance?: number; readonly attackReduction?: number; readonly drainCap?: number } & ScaledSpell)
     | ({ readonly type: 'heal-hp' } & ScaledSpell)
     | { readonly type: 'return-mark' | 'dungeon-escape' }
     | { readonly type: 'no-encounters'; readonly steps: number }
@@ -46,6 +46,9 @@ export function parseSkillCatalog(value: unknown): readonly SkillDefinition[] {
         ...(effect.ignoreDefense === undefined ? {} : { ignoreDefense: flag(effect.ignoreDefense) }),
         ...(effect.freeze === undefined ? {} : { freeze: flag(effect.freeze) }),
         ...(effect.drainFraction === undefined ? {} : { drainFraction: fraction(effect.drainFraction, 0, 1) }),
+        ...(effect.drainCap === undefined ? {} : { drainCap: whole(effect.drainCap, 0, 9999) }),
+        ...(effect.freezeChance === undefined ? {} : { freezeChance: fraction(effect.freezeChance, 0, 1) }),
+        ...(effect.attackReduction === undefined ? {} : { attackReduction: fraction(effect.attackReduction, 0, 1) }),
       };
     } else if (data.kind === 'spell' && (effect.type === 'return-mark' || effect.type === 'dungeon-escape')) parsed = { type: effect.type };
     else if (data.kind === 'spell' && effect.type === 'no-encounters') parsed = { type: effect.type, steps: whole(effect.steps, 1, 255) };

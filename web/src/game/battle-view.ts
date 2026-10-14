@@ -216,7 +216,7 @@ export function mountBattleView(root: HTMLElement, king: ImageSprite, isActive: 
     get('[data-battle-speech-text]').textContent = battle.speech ?? '';
     enemy.hidden = phase === 'victory';
     commands.forEach((button, index) => {
-      if (button.dataset.battleCommand === 'monster') { button.hidden = !battle!.support; button.disabled = battle!.supportUsed; }
+      if (button.dataset.battleCommand === 'monster') { button.textContent = battle!.support ? `仲間：${battle!.support.name}` : '仲間'; button.hidden = !battle!.support; button.disabled = battle!.supportUsed; }
       button.dataset.selected = String(index === selected);
       button.setAttribute('aria-pressed', String(index === selected));
     });

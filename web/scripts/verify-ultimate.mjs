@@ -13,7 +13,7 @@ try {
   const read=name=>import(pathToFileURL(join(out,`${name}.mjs`)).href);
   const {createAdventurePreset}=await read('presets'),{toSceneData}=await read('model'),{validateWorld}=await read('validation');
   const {createWorldGame}=await read('world'),{canStand,interactionTarget}=await read('walking'),{createPlayerState}=await read('player'),{createBattle}=await read('battle');
-  const {playerConfig,enemyCatalog}=await read('config'),{findItem}=await read('items'),{worldMapAnchor,mapLandmarks}=await read('atlas'),{inferLocationName}=await read('locations'),{facilityBuildings}=await read('art');
+  const {playerConfig,enemyCatalog}=await read('config'),{findItem,parseItemCatalog}=await read('items'),{worldMapAnchor,mapLandmarks}=await read('atlas'),{inferLocationName}=await read('locations'),{facilityBuildings}=await read('art');
   const lock=JSON.parse(readFileSync(join(root,'web/scripts/small-world-lock.json'),'utf8'));
   for(const [path,hash] of Object.entries(lock)) assert.equal(createHash('sha256').update(readFileSync(join(root,path))).digest('hex'),hash,`${path}: immutable small-world bytes`);
   assert.deepEqual(readdirSync(join(root,'art/adventure-small')).sort(),Object.keys(lock).filter(path=>path.startsWith('art/adventure-small/')).map(path=>path.split('/').at(-1)).sort());
@@ -43,6 +43,8 @@ try {
   const book=createPlayerState();book.addItem(41,1);book.setVitals({hp:1,mp:0,poisoned:false});assert.equal(book.useItem(41).ok,true);assert.equal(book.experience,500);assert.equal(book.level,8);assert.equal(findItem(41).price,800);assert.equal(findItem(41).sellPrice,0);assert.equal(findItem(41).sellable,false);assert.equal(book.vitals.hp,book.definition.stats.hp);
 
   let roll=.5;
+  assert.throws(()=>parseItemCatalog([{...findItem(41),sellable:'false'}]));
+  const purchasedBook=createPlayerState({...playerConfig,initialGold:1000});purchasedBook.buyCoins(800);assert.equal(purchasedBook.redeem(41).ok,true);const beforeBookSale=purchasedBook.snapshot();assert.equal(purchasedBook.sell(41).ok,false);assert.deepEqual(purchasedBook.snapshot(),beforeBookSale);assert.equal(purchasedBook.useItem(41).ok,true);assert.equal(purchasedBook.level,8);assert.equal(purchasedBook.gold,200);
   const disk=new Map(),storage={getItem:key=>disk.get(key)??null,setItem:(key,value)=>disk.set(key,value),removeItem:key=>disk.delete(key)};
   function service(kind,extra={}) {
     const scene={id:0,width:6,height:7,spawn:{x:16,y:48},tiles:new Uint8Array(42).fill(7),entities:[{kind,x:16,y:16,parameters:[]}]};

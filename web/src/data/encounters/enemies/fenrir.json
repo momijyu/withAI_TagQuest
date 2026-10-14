@@ -6,8 +6,8 @@
   "background": "cave",
   "family": "beast",
   "stats": {
-    "hp": 880,
-    "attack": 52,
+    "hp": 1550,
+    "attack": 72,
     "defense": 22,
     "magic": 25
   },

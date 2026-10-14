@@ -49,13 +49,13 @@ try {
   const cap=createBattle(inert,{player:hero,playerHp:9998,random:()=>.999999});cap.useSkill(12);assert.equal(cap.playerHp,9999);assert.equal(cap.feedback.amount,1);
   const pierce=createBattle({...inert,stats:{...inert.stats,defense:9999}},{player:hero,random:()=>.5});pierce.useSkill(20);assert.equal(pierce.feedback.amount,90);
   // Drain uses damage actually inflicted, including a finishing blow, and never overfills HP.
-  for(const [hp,playerHp,healed] of [[9999,1,19],[5,1,2],[9999,9998,1]]) {
+  for(const [hp,playerHp,healed] of [[9999,1,7],[5,1,1],[9999,9998,1]]) {
     const drain=createBattle({...inert,stats:{...inert.stats,hp}},{player:hero,playerHp,random:()=>.5});drain.useSkill(21);
     assert.equal(drain.playerHp,playerHp+healed);assert.equal(drain.playerMp,9991);assert.match(drain.text,/命を吸収/);
-    if(hp===5){assert.equal(drain.phase,'victory');assert.equal(drain.useSkill(21).ok,false);assert.equal(drain.playerHp,3);}
+    if(hp===5){assert.equal(drain.phase,'victory');assert.equal(drain.useSkill(21).ok,false);assert.equal(drain.playerHp,2);}
   }
   const assault={...inert,actionsPerTurn:2,patterns:{beforeAttacked:[{type:'attack',text:'連撃',power:1,hits:2}],afterAttacked:[{type:'attack',text:'連撃',power:1,hits:2}]}};
-  const freeze=createBattle(assault,{player:hero,random:()=>.5,poisoned:true});freeze.useSkill(22);freeze.advance();
+  const freeze=createBattle(assault,{player:hero,random:()=>.1,poisoned:true});freeze.useSkill(22);freeze.advance();
   assert.equal(freeze.playerHp,9997,'freeze cancels all hits and both actions; existing poison ticks once');assert.match(freeze.text,/動けない/);
   freeze.advance();freeze.guard();freeze.advance();assert.equal(freeze.playerHp,9915,'freeze lasts one turn, not the whole battle');
   // Barrier lasts precisely three enemy turns, including multi-action/multi-hit magic; guard stacks.
