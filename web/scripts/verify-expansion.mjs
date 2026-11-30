@@ -22,8 +22,10 @@ try {
     assert.deepEqual(nest.map(s=>s.entities.find(e=>e.kind==='unique-monster').battleEvent.enemyId),[15,16,17]);
     for(const scene of nest) {assert.equal(inferLocationName(scene),bountyCatalog.find(b=>b.enemyId===scene.entities[0].battleEvent.enemyId).location);assert.ok(sceneRecommendation(scene).min>=18);}
     const town=scenes.find(s=>s.id===1); for(const kind of ['inn-building','tavern','church','bounty-board','guild-master','sister','innkeeper']) assert.ok(town.entities.some(e=>e.kind===kind));
-    for(const scene of scenes.filter(s=>s.encounter?.enemyId>=18)) {assert.equal(scene.encounter.rate,size==='large'?9:6);assert.equal(scene.encounter.enemies.length,2);}
-    assert.equal(scenes.find(s=>s.id===2).encounter.rate,size==='large'?6:4);
+    const dangerIds=world.stages.filter(stage=>['霧深き腐海・毒の湿原','凍てつく霊峰・氷狼の谷','灼熱の古戦場・竜の巣'].includes(stage.name)).map(stage=>stage.id);
+    assert.equal(dangerIds.length,3);
+    for(const scene of scenes.filter(s=>dangerIds.includes(s.id)&&s.encounter?.enabled)) {assert.equal(scene.encounter.rate,size==='large'?9:6);assert.equal(scene.encounter.enemies.length,2);}
+    assert.equal(scenes.find(s=>s.id===2).encounter.rate,4);
   }
   for(const kind of Object.keys(serviceBuildings)) {
     const sprite=serviceBuildings[kind]; assert.equal(sprite.width,64);assert.equal(sprite.height,64);

@@ -14,7 +14,7 @@ export const adventurePresets = [
 ] as const;
 export function createAdventurePreset(size: AdventureSize): World {
   if (size === 'normal') return addFacilityDistrict(expandAdventure(createAdventureWorld()));
-  if (size === 'large') return addFacilityDistrict(expandAdventure(parseWorld(largeSource), 1.5));
+  if (size === 'large') return addFacilityDistrict(expandAdventure(parseWorld(largeSource), 1.5, 'large'));
   if (size === 'small') return parseWorld(smallSource);
   throw new Error('冒険のサイズが不明です。');
 }

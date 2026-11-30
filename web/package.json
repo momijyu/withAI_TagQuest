@@ -56,7 +56,9 @@
     "verify:curses": "node scripts/verify-curses.mjs",
     "verify:save-recovery": "node scripts/verify-save-recovery.mjs",
     "verify:saved-session": "node scripts/verify-saved-session.mjs",
-    "verify:combat-update": "node scripts/verify-combat-update.mjs"
+    "verify:combat-update": "node scripts/verify-combat-update.mjs",
+    "verify:region-encounters": "node scripts/verify-region-encounters.mjs",
+    "verify:world-layout": "node scripts/verify-world-layout.mjs"
   },
   "devDependencies": {
     "@tailwindcss/vite": "4.3.3",

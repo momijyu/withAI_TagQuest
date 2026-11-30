@@ -10,7 +10,9 @@ import { exitArrival } from '../data/stage-exits';
 export interface MapIssue { stageId: number; x: number; y: number; text: string }
 export function validateWorld(world: World): MapIssue[] {
   const keyAvailable = world.stages.some(stage => stage.entities.some(entity => entity.kind === 'black-market-dealer'));
-  const canStand = (scene: SceneData, position: Position) => originalCanStand(keyAvailable ? { ...scene, entities: scene.entities.filter(entity => entity.kind !== 'iron-gate') } : scene, position);
+  const defeated = new Set<SceneData['entities'][number]>();
+  const canStand = (scene: SceneData, position: Position) => originalCanStand({ ...scene, entities: scene.entities.filter(entity =>
+    !(keyAvailable && entity.kind === 'iron-gate') && !defeated.has(entity)) }, position);
   const issues: MapIssue[] = [];
   const add = (stageId: number, x: number, y: number, text: string) => issues.push({ stageId, x, y, text });
   try { encodeWorld(world); } catch (e) { add(world.stages[0].id, 0, 0, String(e)); }
@@ -39,14 +41,21 @@ export function validateWorld(world: World): MapIssue[] {
     if (exit && !ignored) { enqueue(exit.targetStageId, exitArrival(exit), true); continue; }
     const stands = interactable.get(stageId) ?? new Map<string, Position>();
     stands.set(`${p.x},${p.y}`, p); interactable.set(stageId, stands);
+    // 正面まで到達できる一度きりの敵は、勝利後に通路が開くことも検証する。
+    let opened = false;
+    for (const direction of ['front', 'back', 'left', 'right'] as Direction[]) {
+      const index = interactionTarget(scene, p, direction), entity = index === undefined ? undefined : scene.entities[index];
+      if (entity?.battleEvent?.once && !defeated.has(entity)) { defeated.add(entity); opened = true; }
+    }
     // 到着直後の出口でも、マップ外へ向かう操作で移動できる。内側へ歩く選択も残す。
     if (exit && (p.x === 0 || p.y === -16 || p.x + 16 === scene.width * 16 || p.y + 32 === scene.height * 16)) enqueue(exit.targetStageId, exitArrival(exit), true);
     for (const [dx, dy] of [[16, 0], [-16, 0], [0, 16], [0, -16]]) {
       if (Array.from({ length: 16 }, (_, n) => ({ x: p.x + dx / 16 * (n + 1), y: p.y + dy / 16 * (n + 1) })).every(step => canStand(scene, step))) enqueue(stageId, { x: p.x + dx, y: p.y + dy });
     }
+    if (opened) i = -1; // 既訪の分岐も新しく開いた通路から探索し直す。
   }
   for (const stage of world.stages) {
-    const scene = toSceneData(stage), label = stageLabel(stage);
+    const scene = scenes.get(stage.id)!, label = stageLabel(stage);
     if (!stage.spawn) add(stage.id, 0, 0, `${label}：開始位置なし（敗北時は最初のマップへ帰還）`);
     else if (!canStand(scene, stage.spawn)) add(stage.id, stage.spawn.x, stage.spawn.y, `${label}：開始位置の足元が通れません`);
     const positions = [...reachable.get(stage.id)?.values() ?? []];
@@ -57,7 +66,7 @@ export function validateWorld(world: World): MapIssue[] {
       if (!canStand(scene, position)) add(stage.id, position.x, position.y, `${label}：出口が通れません`);
       else if (first && !seen.has(`${exit.x},${exit.y}`)) add(stage.id, position.x, position.y, `${label}：出口へ到達できません`);
       const target = world.stages.find(s => s.id === exit.targetStageId);
-      if (target && !canStand(toSceneData(target), exitArrival(exit))) add(target.id, exit.targetX * 16, exit.targetY * 16, '出口の到着先が通れません');
+      if (target && !canStand(scenes.get(target.id)!, exitArrival(exit))) add(target.id, exit.targetX * 16, exit.targetY * 16, '出口の到着先が通れません');
     }
     const targets = new Set<number>();
     for (const position of interactable.get(stage.id)?.values() ?? []) for (const direction of ['front', 'back', 'left', 'right'] as Direction[]) {

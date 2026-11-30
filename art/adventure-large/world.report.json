@@ -1,15 +1,15 @@
 {
   "format": "TQ v15 experimental",
-  "binary_bytes": 3112,
-  "base64url_chars": 4150,
+  "binary_bytes": 3626,
+  "base64url_chars": 4835,
   "base_url": "https://tag-quest-kappa.vercel.app/",
-  "final_url_bytes": 4186,
+  "final_url_bytes": 4871,
   "binary_target_bytes": 300,
-  "remaining_to_binary_target_bytes": -2812,
+  "remaining_to_binary_target_bytes": -3326,
   "includes_ndef_overhead": true,
-  "ndef_tlv_bytes": 4191,
+  "ndef_tlv_bytes": 4876,
   "ntag215_ndef_capacity_bytes": 496,
-  "remaining_ntag215_bytes": -3695,
+  "remaining_ntag215_bytes": -4380,
   "stages": [
     {
       "id": 0,
@@ -69,27 +69,26 @@
       "width": 32,
       "height": 24,
       "floor_bytes": {
-        "RAW": 393,
-        "RLE": 156,
-        "RECT": 236
+        "RAW": 392,
+        "RLE": 215,
+        "RECT": 184
       },
-      "selected_codec": "RLE",
+      "selected_codec": "RECT",
       "header_bytes": 9,
-      "entity_count": 10,
-      "entity_bytes": 20,
-      "interaction_bytes": 15,
-      "exit_bytes": 25,
-      "encounter_bytes": 8,
-      "stage_bytes": 233,
+      "entity_count": 4,
+      "entity_bytes": 8,
+      "interaction_bytes": 6,
+      "exit_bytes": 15,
+      "encounter_bytes": 10,
+      "stage_bytes": 232,
       "tile_counts": {
-        "grass": 108,
-        "dirt": 6,
-        "bridge": 1,
-        "forest-ground": 1,
-        "sea": 523,
-        "sand": 63,
-        "world-mountain": 41,
-        "world-forest": 25
+        "grass": 312,
+        "dirt": 39,
+        "bridge": 2,
+        "sea": 263,
+        "sand": 77,
+        "world-mountain": 36,
+        "world-forest": 39
       }
     },
     {
@@ -158,8 +157,8 @@
       "entity_bytes": 22,
       "interaction_bytes": 15,
       "exit_bytes": 5,
-      "encounter_bytes": 5,
-      "stage_bytes": 96,
+      "encounter_bytes": 11,
+      "stage_bytes": 102,
       "tile_counts": {
         "empty": 99,
         "demon-floor": 123,
@@ -174,25 +173,25 @@
       "height": 32,
       "floor_bytes": {
         "RAW": 520,
-        "RLE": 324,
-        "RECT": 58
+        "RLE": 258,
+        "RECT": 202
       },
       "selected_codec": "RECT",
       "header_bytes": 9,
       "entity_count": 4,
       "entity_bytes": 8,
       "interaction_bytes": 9,
-      "exit_bytes": 18,
-      "encounter_bytes": 2,
-      "stage_bytes": 104,
+      "exit_bytes": 15,
+      "encounter_bytes": 12,
+      "stage_bytes": 255,
       "tile_counts": {
-        "grass": 432,
-        "dirt": 53,
-        "bridge": 3,
-        "sea": 268,
-        "sand": 161,
-        "world-mountain": 36,
-        "world-forest": 71
+        "grass": 433,
+        "dirt": 42,
+        "bridge": 2,
+        "sea": 352,
+        "sand": 89,
+        "world-mountain": 25,
+        "world-forest": 81
       }
     },
     {
@@ -239,8 +238,8 @@
       "entity_bytes": 54,
       "interaction_bytes": 21,
       "exit_bytes": 8,
-      "encounter_bytes": 10,
-      "stage_bytes": 146,
+      "encounter_bytes": 12,
+      "stage_bytes": 148,
       "tile_counts": {
         "dirt": 76,
         "empty": 62,
@@ -281,25 +280,25 @@
       "height": 32,
       "floor_bytes": {
         "RAW": 520,
-        "RLE": 337,
-        "RECT": 64
+        "RLE": 274,
+        "RECT": 208
       },
       "selected_codec": "RECT",
       "header_bytes": 9,
-      "entity_count": 6,
-      "entity_bytes": 12,
-      "interaction_bytes": 9,
-      "exit_bytes": 18,
-      "encounter_bytes": 2,
-      "stage_bytes": 114,
+      "entity_count": 9,
+      "entity_bytes": 18,
+      "interaction_bytes": 15,
+      "exit_bytes": 25,
+      "encounter_bytes": 15,
+      "stage_bytes": 290,
       "tile_counts": {
-        "grass": 322,
-        "dirt": 59,
-        "bridge": 4,
-        "sea": 371,
-        "sand": 150,
-        "world-mountain": 72,
-        "world-forest": 46
+        "grass": 355,
+        "dirt": 74,
+        "bridge": 5,
+        "sea": 389,
+        "sand": 112,
+        "world-mountain": 70,
+        "world-forest": 19
       }
     },
     {
@@ -318,8 +317,8 @@
       "entity_bytes": 33,
       "interaction_bytes": 30,
       "exit_bytes": 5,
-      "encounter_bytes": 2,
-      "stage_bytes": 122,
+      "encounter_bytes": 10,
+      "stage_bytes": 130,
       "tile_counts": {
         "wall-top": 98,
         "dirt": 17,
@@ -412,26 +411,26 @@
       "height": 32,
       "floor_bytes": {
         "RAW": 521,
-        "RLE": 220,
-        "RECT": 74
+        "RLE": 263,
+        "RECT": 218
       },
       "selected_codec": "RECT",
       "header_bytes": 9,
-      "entity_count": 7,
-      "entity_bytes": 14,
-      "interaction_bytes": 18,
-      "exit_bytes": 12,
-      "encounter_bytes": 5,
-      "stage_bytes": 132,
+      "entity_count": 10,
+      "entity_bytes": 20,
+      "interaction_bytes": 21,
+      "exit_bytes": 18,
+      "encounter_bytes": 10,
+      "stage_bytes": 296,
       "tile_counts": {
-        "grass": 377,
-        "dirt": 68,
-        "bridge": 10,
-        "empty": 31,
-        "sea": 332,
-        "sand": 133,
-        "world-mountain": 41,
-        "world-forest": 32
+        "grass": 356,
+        "dirt": 64,
+        "sea": 330,
+        "sand": 70,
+        "world-mountain": 84,
+        "world-forest": 49,
+        "ice-ground": 39,
+        "ember-ground": 32
       }
     },
     {
@@ -477,8 +476,8 @@
       "entity_bytes": 30,
       "interaction_bytes": 21,
       "exit_bytes": 5,
-      "encounter_bytes": 2,
-      "stage_bytes": 116,
+      "encounter_bytes": 10,
+      "stage_bytes": 124,
       "tile_counts": {
         "wall-top": 141,
         "dirt": 7,
@@ -743,8 +742,8 @@
     }
   ],
   "binary_bytes_by_floor_codec": {
-    "RAW": 9172,
-    "RLE": 5004,
-    "RECT": 3192
+    "RAW": 9225,
+    "RLE": 5031,
+    "RECT": 3626
   }
 }

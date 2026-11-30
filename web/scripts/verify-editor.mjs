@@ -226,10 +226,11 @@ try {
   const overworld = toSceneData(worldDraft.stages[0]);
   const at = (x, y) => ({ x: x * 16, y: y * 16 - 16 });
   assert.equal(canStand(overworld, at(0, 0)), false, 'sea blocks walking');
-  assert.equal(canStand(overworld, at(16, 2)), true, 'the beach is walkable');
-  assert.equal(canStand(overworld, at(16, 3)), false, 'mountains block walking');
-  assert.equal(canStand(overworld, at(6, 11)), true, 'forest markers preserve walking');
-  assert.equal(canStand(overworld, at(19, 6)), true, 'the river bridge is walkable');
+  const tilePosition = id => { const index = overworld.tiles.indexOf(id); assert.ok(index >= 0); return at(index % overworld.width, Math.floor(index / overworld.width)); };
+  assert.equal(canStand(overworld, tilePosition(15)), true, 'the beach is walkable');
+  assert.equal(canStand(overworld, tilePosition(25)), false, 'mountains block walking');
+  assert.equal(canStand(overworld, tilePosition(26)), true, 'forest markers preserve walking');
+  assert.equal(canStand(overworld, at(19, 12)), true, 'the river bridge is walkable');
   const reachable = new Set(), queue = [overworld.spawn];
   for (let i = 0; i < queue.length; i++) {
     const p = queue[i], key = `${p.x},${p.y}`;
@@ -237,7 +238,7 @@ try {
     reachable.add(key);
     for (const [dx, dy] of [[0,-16], [0,16], [-16,0], [16,0]]) queue.push({ x: p.x + dx, y: p.y + dy });
   }
-  assert.ok(reachable.has(`${20 * 16},${5 * 16}`), 'the bridge connects the opposite river bank to the starting plain');
+  assert.ok(reachable.has(`${20 * 16},${11 * 16}`), 'the bridge connects the opposite river bank to the starting plain');
   const locationKinds = ['world-town', 'world-forest-entrance', 'world-cave', 'world-demon-castle'];
   for (const kind of locationKinds) {
     const location = overworld.entities.find(entity => entity.kind === kind);
@@ -264,8 +265,8 @@ try {
     assert.deepEqual(portalGame.position, portalStage.spawn, 'returning places the player beside the entrance');
   }
   const worldWithoutBridge = { ...overworld, tiles: new Uint8Array(overworld.tiles) };
-  worldWithoutBridge.tiles[6 * 32 + 19] = 14;
-  assert.equal(canStand(worldWithoutBridge, at(19, 6)), false);
+  worldWithoutBridge.tiles[12 * 32 + 19] = 14;
+  assert.equal(canStand(worldWithoutBridge, at(19, 12)), false);
   const adventureWorld = createAdventureWorld();
   const adventureData = decodeScenes(encodeWorld(adventureWorld).bytes);
   const adventureGame = createWorldGame(adventureData, 2, () => 1);
@@ -274,8 +275,8 @@ try {
   assert.deepEqual(adventureGame.position, { x: 192, y: 288 });
   assert.equal(adventureGame.move('front'), true);
   assert.equal(adventureGame.scene.id, 2);
-  assert.deepEqual(adventureGame.position, { x: 128, y: 240 });
-  for (const direction of ['left', 'back', 'back', 'back']) assert.equal(adventureGame.move(direction), true);
+  assert.deepEqual(adventureGame.position, { x: 112, y: 272 });
+  for (const direction of ['left', ...Array(11).fill('back')]) assert.equal(adventureGame.move(direction), true);
   assert.equal(adventureGame.scene.id, 3);
   assert.deepEqual(adventureGame.position, { x: 144, y: 224 });
   function walkAdventureTo(x, y) {
@@ -298,7 +299,7 @@ try {
   walkAdventureTo(144, 224);
   assert.equal(adventureGame.move('front'), true);
   assert.equal(adventureGame.scene.id, 2);
-  assert.deepEqual(adventureGame.position, { x: 112, y: 208 });
+  assert.deepEqual(adventureGame.position, { x: 96, y: 112 });
   assert.deepEqual(adventureGame.inventory, [{ itemId: 0, count: 1 }]);
   assert.equal(adventureGame.move('back'), true);
   assert.equal(adventureGame.scene.id, 3);
@@ -2182,11 +2183,11 @@ try {
   assert.equal(galleryView.querySelector('[data-play-stage]').textContent, '全体マップ');
   assert.equal(galleryCanvas.width, 32 * 16 * 4);
   assert.equal(galleryCanvas.height, 24 * 16 * 4);
-  assert.deepEqual(galleryCanvas.images.at(-1).slice(5), [120, 240, 32, 32]);
+  assert.deepEqual(galleryCanvas.images.at(-1).slice(5), [104, 272, 32, 32]);
   await galleryView.dispatch('keydown', { key: 'ArrowLeft' });
-  assert.deepEqual(galleryCanvas.images.at(-1).slice(5), [104, 240, 32, 32]);
+  assert.deepEqual(galleryCanvas.images.at(-1).slice(5), [88, 272, 32, 32]);
   await window.dispatch('keyup', { key: 'ArrowLeft' });
-  for (let i = 0; i < 3; i++) {
+  for (let i = 0; i < 11; i++) {
     await galleryView.dispatch('keydown', { key: 'ArrowUp' });
     await window.dispatch('keyup', { key: 'ArrowUp' });
   }

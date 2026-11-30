@@ -2,8 +2,8 @@
   {
     "stageId": 2,
     "exit": {
-      "x": 8,
-      "y": 15,
+      "x": 7,
+      "y": 17,
       "targetStageId": 1,
       "targetX": 12,
       "targetY": 19,
@@ -16,16 +16,16 @@
       "x": 12,
       "y": 20,
       "targetStageId": 2,
-      "targetX": 8,
-      "targetY": 16,
+      "targetX": 7,
+      "targetY": 18,
       "direction": "front"
     }
   },
   {
     "stageId": 2,
     "exit": {
-      "x": 7,
-      "y": 13,
+      "x": 6,
+      "y": 7,
       "targetStageId": 3,
       "targetX": 9,
       "targetY": 15,
@@ -38,15 +38,15 @@
       "x": 9,
       "y": 16,
       "targetStageId": 2,
-      "targetX": 7,
-      "targetY": 14,
+      "targetX": 6,
+      "targetY": 8,
       "direction": "front"
     }
   },
   {
     "stageId": 2,
     "exit": {
-      "x": 12,
+      "x": 23,
       "y": 12,
       "targetStageId": 4,
       "targetX": 9,
@@ -60,7 +60,7 @@
       "x": 9,
       "y": 16,
       "targetStageId": 2,
-      "targetX": 12,
+      "targetX": 23,
       "targetY": 13,
       "direction": "front"
     }
@@ -68,8 +68,8 @@
   {
     "stageId": 2,
     "exit": {
-      "x": 23,
-      "y": 4,
+      "x": 24,
+      "y": 2,
       "targetStageId": 5,
       "targetX": 8,
       "targetY": 17,
@@ -82,8 +82,8 @@
       "x": 8,
       "y": 18,
       "targetStageId": 2,
-      "targetX": 23,
-      "targetY": 5,
+      "targetX": 24,
+      "targetY": 3,
       "direction": "front"
     }
   }

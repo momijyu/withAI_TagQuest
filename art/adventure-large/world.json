@@ -540,8 +540,8 @@
           "x": 12,
           "y": 20,
           "targetStageId": 2,
-          "targetX": 8,
-          "targetY": 16,
+          "targetX": 7,
+          "targetY": 18,
           "direction": "front"
         },
         {
@@ -560,8 +560,8 @@
       "width": 32,
       "height": 24,
       "spawn": {
-        "x": 128,
-        "y": 240
+        "x": 112,
+        "y": 272
       },
       "spawnAnchor": "frame",
       "residentAnchor": "frame",
@@ -571,878 +571,409 @@
         "default": "sea",
         "rectangles": [
           {
-            "tile": "sand",
-            "x": 16,
-            "y": 2,
-            "width": 5,
-            "height": 1
-          },
-          {
-            "tile": "sand",
-            "x": 22,
-            "y": 2,
-            "width": 3,
-            "height": 1
-          },
-          {
-            "tile": "sand",
-            "x": 14,
-            "y": 3,
-            "width": 2,
-            "height": 1
-          },
-          {
-            "tile": "grass",
-            "x": 16,
-            "y": 3,
-            "width": 4,
-            "height": 1
-          },
-          {
-            "tile": "sand",
-            "x": 20,
-            "y": 3,
-            "width": 1,
-            "height": 1
-          },
-          {
-            "tile": "sand",
-            "x": 22,
-            "y": 3,
-            "width": 1,
-            "height": 2
-          },
-          {
-            "tile": "sand",
-            "x": 23,
-            "y": 3,
-            "width": 1,
-            "height": 2
-          },
-          {
-            "tile": "sand",
+            "tile": "dirt",
             "x": 24,
-            "y": 3,
+            "y": 0,
             "width": 1,
-            "height": 2
+            "height": 12
           },
           {
             "tile": "sand",
-            "x": 13,
-            "y": 4,
-            "width": 1,
-            "height": 1
-          },
-          {
-            "tile": "grass",
-            "x": 14,
-            "y": 4,
-            "width": 5,
-            "height": 1
-          },
-          {
-            "tile": "sand",
-            "x": 19,
-            "y": 4,
-            "width": 1,
-            "height": 1
-          },
-          {
-            "tile": "sand",
-            "x": 11,
-            "y": 5,
-            "width": 2,
-            "height": 1
-          },
-          {
-            "tile": "grass",
-            "x": 13,
-            "y": 5,
+            "x": 8,
+            "y": 1,
             "width": 4,
             "height": 1
           },
           {
-            "tile": "forest-ground",
-            "x": 17,
-            "y": 5,
-            "width": 1,
-            "height": 1
-          },
-          {
             "tile": "sand",
-            "x": 18,
-            "y": 5,
-            "width": 1,
-            "height": 2
-          },
-          {
-            "tile": "sand",
-            "x": 21,
-            "y": 5,
-            "width": 3,
-            "height": 1
-          },
-          {
-            "tile": "sand",
-            "x": 9,
-            "y": 6,
-            "width": 2,
-            "height": 1
-          },
-          {
-            "tile": "grass",
-            "x": 11,
-            "y": 6,
-            "width": 4,
-            "height": 1
-          },
-          {
-            "tile": "forest-ground",
-            "x": 15,
-            "y": 6,
-            "width": 3,
-            "height": 1
-          },
-          {
-            "tile": "bridge",
-            "x": 19,
-            "y": 6,
-            "width": 1,
-            "height": 1
-          },
-          {
-            "tile": "sand",
-            "x": 20,
-            "y": 6,
-            "width": 2,
-            "height": 1
-          },
-          {
-            "tile": "sand",
-            "x": 7,
-            "y": 7,
-            "width": 2,
-            "height": 1
-          },
-          {
-            "tile": "grass",
-            "x": 9,
-            "y": 7,
-            "width": 6,
-            "height": 1
-          },
-          {
-            "tile": "forest-ground",
-            "x": 15,
-            "y": 7,
-            "width": 2,
-            "height": 2
-          },
-          {
-            "tile": "sand",
-            "x": 17,
-            "y": 7,
-            "width": 1,
-            "height": 3
-          },
-          {
-            "tile": "sand",
-            "x": 20,
-            "y": 7,
+            "x": 25,
+            "y": 1,
             "width": 1,
             "height": 1
           },
           {
             "tile": "sand",
             "x": 5,
-            "y": 8,
-            "width": 2,
+            "y": 2,
+            "width": 3,
             "height": 1
           },
           {
             "tile": "grass",
-            "x": 7,
-            "y": 8,
-            "width": 8,
+            "x": 8,
+            "y": 2,
+            "width": 4,
             "height": 1
+          },
+          {
+            "tile": "sand",
+            "x": 12,
+            "y": 2,
+            "width": 4,
+            "height": 1
+          },
+          {
+            "tile": "sand",
+            "x": 20,
+            "y": 2,
+            "width": 4,
+            "height": 1
+          },
+          {
+            "tile": "grass",
+            "x": 25,
+            "y": 2,
+            "width": 1,
+            "height": 2
+          },
+          {
+            "tile": "sand",
+            "x": 26,
+            "y": 2,
+            "width": 1,
+            "height": 2
           },
           {
             "tile": "sand",
             "x": 3,
-            "y": 9,
+            "y": 3,
             "width": 2,
             "height": 1
           },
           {
             "tile": "grass",
             "x": 5,
-            "y": 9,
-            "width": 11,
+            "y": 3,
+            "width": 9,
             "height": 1
           },
           {
-            "tile": "forest-ground",
-            "x": 16,
-            "y": 9,
+            "tile": "world-mountain",
+            "x": 14,
+            "y": 3,
+            "width": 3,
+            "height": 7
+          },
+          {
+            "tile": "sand",
+            "x": 17,
+            "y": 3,
+            "width": 1,
+            "height": 1
+          },
+          {
+            "tile": "grass",
+            "x": 20,
+            "y": 3,
+            "width": 4,
+            "height": 9
+          },
+          {
+            "tile": "sand",
+            "x": 3,
+            "y": 4,
+            "width": 1,
+            "height": 1
+          },
+          {
+            "tile": "grass",
+            "x": 4,
+            "y": 4,
+            "width": 10,
+            "height": 1
+          },
+          {
+            "tile": "grass",
+            "x": 17,
+            "y": 4,
+            "width": 1,
+            "height": 6
+          },
+          {
+            "tile": "grass",
+            "x": 25,
+            "y": 4,
+            "width": 2,
+            "height": 1
+          },
+          {
+            "tile": "sand",
+            "x": 27,
+            "y": 4,
             "width": 1,
             "height": 1
           },
           {
             "tile": "sand",
             "x": 2,
-            "y": 10,
+            "y": 5,
             "width": 1,
-            "height": 7
+            "height": 5
           },
           {
-            "tile": "grass",
+            "tile": "world-forest",
             "x": 3,
-            "y": 10,
-            "width": 13,
-            "height": 1
-          },
-          {
-            "tile": "sand",
-            "x": 16,
-            "y": 10,
-            "width": 1,
-            "height": 2
-          },
-          {
-            "tile": "grass",
-            "x": 3,
-            "y": 11,
-            "width": 3,
-            "height": 1
-          },
-          {
-            "tile": "forest-ground",
-            "x": 6,
-            "y": 11,
-            "width": 4,
-            "height": 1
-          },
-          {
-            "tile": "grass",
-            "x": 10,
-            "y": 11,
+            "y": 5,
             "width": 6,
-            "height": 1
-          },
-          {
-            "tile": "grass",
-            "x": 3,
-            "y": 12,
-            "width": 2,
             "height": 2
-          },
-          {
-            "tile": "forest-ground",
-            "x": 5,
-            "y": 12,
-            "width": 5,
-            "height": 2
-          },
-          {
-            "tile": "grass",
-            "x": 10,
-            "y": 12,
-            "width": 7,
-            "height": 2
-          },
-          {
-            "tile": "sand",
-            "x": 17,
-            "y": 12,
-            "width": 1,
-            "height": 3
-          },
-          {
-            "tile": "grass",
-            "x": 3,
-            "y": 14,
-            "width": 3,
-            "height": 1
-          },
-          {
-            "tile": "forest-ground",
-            "x": 6,
-            "y": 14,
-            "width": 3,
-            "height": 1
           },
           {
             "tile": "grass",
             "x": 9,
-            "y": 14,
-            "width": 8,
-            "height": 1
+            "y": 5,
+            "width": 5,
+            "height": 5
           },
           {
             "tile": "grass",
-            "x": 3,
-            "y": 15,
-            "width": 13,
-            "height": 1
+            "x": 25,
+            "y": 5,
+            "width": 3,
+            "height": 6
           },
           {
             "tile": "sand",
-            "x": 16,
-            "y": 15,
+            "x": 28,
+            "y": 5,
             "width": 1,
+            "height": 6
+          },
+          {
+            "tile": "world-forest",
+            "x": 3,
+            "y": 7,
+            "width": 3,
+            "height": 3
+          },
+          {
+            "tile": "dirt",
+            "x": 6,
+            "y": 7,
+            "width": 1,
+            "height": 5
+          },
+          {
+            "tile": "world-forest",
+            "x": 7,
+            "y": 7,
+            "width": 2,
+            "height": 3
+          },
+          {
+            "tile": "sand",
+            "x": 1,
+            "y": 10,
+            "width": 1,
+            "height": 4
+          },
+          {
+            "tile": "grass",
+            "x": 2,
+            "y": 10,
+            "width": 4,
             "height": 3
           },
           {
             "tile": "grass",
-            "x": 3,
-            "y": 16,
-            "width": 13,
-            "height": 1
-          },
-          {
-            "tile": "sand",
-            "x": 3,
-            "y": 17,
-            "width": 1,
+            "x": 7,
+            "y": 10,
+            "width": 11,
             "height": 2
           },
           {
             "tile": "grass",
-            "x": 4,
-            "y": 17,
+            "x": 25,
+            "y": 11,
+            "width": 4,
+            "height": 2
+          },
+          {
+            "tile": "sand",
+            "x": 29,
+            "y": 11,
+            "width": 1,
+            "height": 6
+          },
+          {
+            "tile": "dirt",
+            "x": 6,
+            "y": 12,
             "width": 12,
             "height": 1
           },
           {
-            "tile": "grass",
-            "x": 4,
-            "y": 18,
-            "width": 11,
-            "height": 1
-          },
-          {
-            "tile": "sand",
-            "x": 15,
-            "y": 18,
-            "width": 1,
-            "height": 1
-          },
-          {
-            "tile": "sand",
-            "x": 4,
-            "y": 19,
-            "width": 2,
-            "height": 1
-          },
-          {
-            "tile": "grass",
-            "x": 6,
-            "y": 19,
-            "width": 7,
-            "height": 1
-          },
-          {
-            "tile": "sand",
-            "x": 13,
-            "y": 19,
-            "width": 2,
-            "height": 1
-          },
-          {
-            "tile": "sand",
-            "x": 6,
-            "y": 20,
-            "width": 7,
-            "height": 1
-          },
-          {
-            "tile": "world-mountain",
-            "x": 16,
-            "y": 3,
-            "width": 1,
-            "height": 1
-          },
-          {
-            "tile": "world-mountain",
-            "x": 17,
-            "y": 3,
-            "width": 1,
-            "height": 1
-          },
-          {
-            "tile": "world-mountain",
+            "tile": "bridge",
             "x": 18,
-            "y": 3,
-            "width": 1,
-            "height": 1
-          },
-          {
-            "tile": "world-mountain",
-            "x": 19,
-            "y": 3,
-            "width": 1,
-            "height": 1
-          },
-          {
-            "tile": "world-mountain",
-            "x": 15,
-            "y": 4,
-            "width": 1,
-            "height": 1
-          },
-          {
-            "tile": "world-mountain",
-            "x": 16,
-            "y": 4,
-            "width": 1,
-            "height": 1
-          },
-          {
-            "tile": "world-mountain",
-            "x": 17,
-            "y": 4,
-            "width": 1,
-            "height": 1
-          },
-          {
-            "tile": "world-mountain",
-            "x": 18,
-            "y": 4,
-            "width": 1,
-            "height": 1
-          },
-          {
-            "tile": "world-mountain",
-            "x": 14,
-            "y": 5,
-            "width": 1,
-            "height": 1
-          },
-          {
-            "tile": "world-mountain",
-            "x": 15,
-            "y": 5,
-            "width": 1,
-            "height": 1
-          },
-          {
-            "tile": "world-mountain",
-            "x": 16,
-            "y": 5,
-            "width": 1,
-            "height": 1
-          },
-          {
-            "tile": "world-mountain",
-            "x": 13,
-            "y": 6,
-            "width": 1,
-            "height": 1
-          },
-          {
-            "tile": "world-mountain",
-            "x": 14,
-            "y": 6,
-            "width": 1,
-            "height": 1
-          },
-          {
-            "tile": "world-mountain",
-            "x": 12,
-            "y": 7,
-            "width": 1,
-            "height": 1
-          },
-          {
-            "tile": "world-mountain",
-            "x": 13,
-            "y": 7,
-            "width": 1,
-            "height": 1
-          },
-          {
-            "tile": "world-mountain",
-            "x": 13,
-            "y": 8,
-            "width": 1,
-            "height": 1
-          },
-          {
-            "tile": "world-mountain",
-            "x": 14,
-            "y": 8,
-            "width": 1,
-            "height": 1
-          },
-          {
-            "tile": "world-mountain",
-            "x": 14,
-            "y": 9,
-            "width": 1,
-            "height": 1
-          },
-          {
-            "tile": "world-mountain",
-            "x": 15,
-            "y": 9,
-            "width": 1,
-            "height": 1
-          },
-          {
-            "tile": "world-mountain",
-            "x": 14,
-            "y": 10,
-            "width": 1,
-            "height": 1
-          },
-          {
-            "tile": "world-mountain",
-            "x": 15,
-            "y": 10,
-            "width": 1,
-            "height": 1
-          },
-          {
-            "tile": "world-mountain",
-            "x": 13,
-            "y": 11,
-            "width": 1,
-            "height": 1
-          },
-          {
-            "tile": "world-mountain",
-            "x": 14,
-            "y": 11,
-            "width": 1,
-            "height": 1
-          },
-          {
-            "tile": "world-mountain",
-            "x": 15,
-            "y": 11,
-            "width": 1,
-            "height": 1
-          },
-          {
-            "tile": "world-mountain",
-            "x": 13,
             "y": 12,
-            "width": 1,
-            "height": 1
-          },
-          {
-            "tile": "world-mountain",
-            "x": 14,
-            "y": 12,
-            "width": 1,
-            "height": 1
-          },
-          {
-            "tile": "world-mountain",
-            "x": 15,
-            "y": 12,
-            "width": 1,
-            "height": 1
-          },
-          {
-            "tile": "world-mountain",
-            "x": 13,
-            "y": 13,
-            "width": 1,
-            "height": 1
-          },
-          {
-            "tile": "world-mountain",
-            "x": 14,
-            "y": 13,
-            "width": 1,
-            "height": 1
-          },
-          {
-            "tile": "world-mountain",
-            "x": 12,
-            "y": 14,
-            "width": 1,
-            "height": 1
-          },
-          {
-            "tile": "world-mountain",
-            "x": 13,
-            "y": 14,
-            "width": 1,
-            "height": 1
-          },
-          {
-            "tile": "world-mountain",
-            "x": 14,
-            "y": 14,
-            "width": 1,
-            "height": 1
-          },
-          {
-            "tile": "world-mountain",
-            "x": 11,
-            "y": 15,
-            "width": 1,
-            "height": 1
-          },
-          {
-            "tile": "world-mountain",
-            "x": 12,
-            "y": 15,
-            "width": 1,
-            "height": 1
-          },
-          {
-            "tile": "world-mountain",
-            "x": 13,
-            "y": 15,
-            "width": 1,
-            "height": 1
-          },
-          {
-            "tile": "world-mountain",
-            "x": 10,
-            "y": 16,
-            "width": 1,
-            "height": 1
-          },
-          {
-            "tile": "world-mountain",
-            "x": 11,
-            "y": 16,
-            "width": 1,
-            "height": 1
-          },
-          {
-            "tile": "world-mountain",
-            "x": 12,
-            "y": 16,
-            "width": 1,
-            "height": 1
-          },
-          {
-            "tile": "world-mountain",
-            "x": 9,
-            "y": 17,
-            "width": 1,
-            "height": 1
-          },
-          {
-            "tile": "world-mountain",
-            "x": 10,
-            "y": 17,
-            "width": 1,
-            "height": 1
-          },
-          {
-            "tile": "world-mountain",
-            "x": 11,
-            "y": 17,
-            "width": 1,
-            "height": 1
-          },
-          {
-            "tile": "world-forest",
-            "x": 17,
-            "y": 5,
-            "width": 1,
-            "height": 1
-          },
-          {
-            "tile": "world-forest",
-            "x": 15,
-            "y": 6,
-            "width": 1,
-            "height": 1
-          },
-          {
-            "tile": "world-forest",
-            "x": 16,
-            "y": 6,
-            "width": 1,
-            "height": 1
-          },
-          {
-            "tile": "world-forest",
-            "x": 17,
-            "y": 6,
-            "width": 1,
-            "height": 1
-          },
-          {
-            "tile": "world-forest",
-            "x": 15,
-            "y": 7,
-            "width": 1,
-            "height": 1
-          },
-          {
-            "tile": "world-forest",
-            "x": 16,
-            "y": 7,
-            "width": 1,
-            "height": 1
-          },
-          {
-            "tile": "world-forest",
-            "x": 15,
-            "y": 8,
-            "width": 1,
-            "height": 1
-          },
-          {
-            "tile": "world-forest",
-            "x": 16,
-            "y": 8,
-            "width": 1,
-            "height": 1
-          },
-          {
-            "tile": "world-forest",
-            "x": 16,
-            "y": 9,
-            "width": 1,
-            "height": 1
-          },
-          {
-            "tile": "world-forest",
-            "x": 6,
-            "y": 11,
-            "width": 1,
-            "height": 1
-          },
-          {
-            "tile": "world-forest",
-            "x": 7,
-            "y": 11,
-            "width": 1,
-            "height": 1
-          },
-          {
-            "tile": "world-forest",
-            "x": 8,
-            "y": 11,
-            "width": 1,
-            "height": 1
-          },
-          {
-            "tile": "world-forest",
-            "x": 9,
-            "y": 11,
-            "width": 1,
-            "height": 1
-          },
-          {
-            "tile": "world-forest",
-            "x": 5,
-            "y": 12,
-            "width": 1,
-            "height": 1
-          },
-          {
-            "tile": "world-forest",
-            "x": 6,
-            "y": 12,
-            "width": 1,
-            "height": 1
-          },
-          {
-            "tile": "world-forest",
-            "x": 7,
-            "y": 12,
-            "width": 1,
-            "height": 1
-          },
-          {
-            "tile": "world-forest",
-            "x": 8,
-            "y": 12,
-            "width": 1,
-            "height": 1
-          },
-          {
-            "tile": "world-forest",
-            "x": 9,
-            "y": 12,
-            "width": 1,
-            "height": 1
-          },
-          {
-            "tile": "world-forest",
-            "x": 5,
-            "y": 13,
-            "width": 1,
-            "height": 1
-          },
-          {
-            "tile": "world-forest",
-            "x": 6,
-            "y": 13,
-            "width": 1,
-            "height": 1
-          },
-          {
-            "tile": "world-forest",
-            "x": 8,
-            "y": 13,
-            "width": 1,
-            "height": 1
-          },
-          {
-            "tile": "world-forest",
-            "x": 9,
-            "y": 13,
-            "width": 1,
-            "height": 1
-          },
-          {
-            "tile": "world-forest",
-            "x": 6,
-            "y": 14,
-            "width": 1,
-            "height": 1
-          },
-          {
-            "tile": "world-forest",
-            "x": 7,
-            "y": 14,
-            "width": 1,
-            "height": 1
-          },
-          {
-            "tile": "world-forest",
-            "x": 8,
-            "y": 14,
-            "width": 1,
-            "height": 1
-          },
-          {
-            "tile": "grass",
-            "x": 23,
-            "y": 4,
-            "width": 1,
+            "width": 2,
             "height": 1
           },
           {
             "tile": "dirt",
             "x": 20,
-            "y": 6,
-            "width": 2,
+            "y": 12,
+            "width": 5,
+            "height": 1
+          },
+          {
+            "tile": "grass",
+            "x": 2,
+            "y": 13,
+            "width": 5,
             "height": 1
           },
           {
             "tile": "dirt",
-            "x": 21,
-            "y": 5,
+            "x": 7,
+            "y": 13,
+            "width": 1,
+            "height": 5
+          },
+          {
+            "tile": "grass",
+            "x": 8,
+            "y": 13,
+            "width": 10,
+            "height": 2
+          },
+          {
+            "tile": "grass",
+            "x": 20,
+            "y": 13,
+            "width": 9,
+            "height": 4
+          },
+          {
+            "tile": "sand",
+            "x": 2,
+            "y": 14,
+            "width": 1,
+            "height": 4
+          },
+          {
+            "tile": "grass",
+            "x": 3,
+            "y": 14,
+            "width": 4,
+            "height": 4
+          },
+          {
+            "tile": "grass",
+            "x": 8,
+            "y": 15,
+            "width": 6,
+            "height": 3
+          },
+          {
+            "tile": "world-mountain",
+            "x": 14,
+            "y": 15,
+            "width": 3,
+            "height": 5
+          },
+          {
+            "tile": "grass",
+            "x": 17,
+            "y": 15,
+            "width": 1,
+            "height": 5
+          },
+          {
+            "tile": "grass",
+            "x": 20,
+            "y": 17,
+            "width": 8,
+            "height": 2
+          },
+          {
+            "tile": "sand",
+            "x": 28,
+            "y": 17,
+            "width": 1,
+            "height": 2
+          },
+          {
+            "tile": "sand",
+            "x": 3,
+            "y": 18,
+            "width": 1,
+            "height": 2
+          },
+          {
+            "tile": "grass",
+            "x": 4,
+            "y": 18,
+            "width": 6,
+            "height": 2
+          },
+          {
+            "tile": "world-forest",
+            "x": 10,
+            "y": 18,
+            "width": 4,
+            "height": 3
+          },
+          {
+            "tile": "grass",
+            "x": 20,
+            "y": 19,
+            "width": 7,
+            "height": 2
+          },
+          {
+            "tile": "sand",
+            "x": 27,
+            "y": 19,
+            "width": 1,
+            "height": 2
+          },
+          {
+            "tile": "sand",
+            "x": 4,
+            "y": 20,
             "width": 3,
             "height": 1
           },
           {
-            "tile": "dirt",
-            "x": 23,
-            "y": 4,
-            "width": 1,
+            "tile": "grass",
+            "x": 7,
+            "y": 20,
+            "width": 3,
+            "height": 1
+          },
+          {
+            "tile": "grass",
+            "x": 14,
+            "y": 20,
+            "width": 4,
+            "height": 1
+          },
+          {
+            "tile": "sand",
+            "x": 7,
+            "y": 21,
+            "width": 3,
+            "height": 1
+          },
+          {
+            "tile": "grass",
+            "x": 10,
+            "y": 21,
+            "width": 9,
+            "height": 1
+          },
+          {
+            "tile": "sand",
+            "x": 19,
+            "y": 21,
+            "width": 8,
+            "height": 1
+          },
+          {
+            "tile": "sand",
+            "x": 10,
+            "y": 22,
+            "width": 9,
             "height": 1
           }
         ]
@@ -1450,100 +981,52 @@
       "entities": [
         {
           "kind": "world-town",
-          "x": 128,
-          "y": 240,
+          "x": 112,
+          "y": 272,
           "parameters": []
         },
         {
           "kind": "world-forest-entrance",
-          "x": 112,
-          "y": 208,
+          "x": 96,
+          "y": 112,
           "parameters": []
         },
         {
           "kind": "world-cave",
-          "x": 192,
+          "x": 368,
           "y": 192,
           "parameters": []
         },
         {
           "kind": "signpost",
-          "x": 352,
-          "y": 64,
+          "x": 368,
+          "y": 32,
           "parameters": [],
           "dialogue": {
             "type": "template",
             "id": 70
           }
-        },
-        {
-          "kind": "world-forest-entrance",
-          "x": 80,
-          "y": 160,
-          "parameters": []
-        },
-        {
-          "kind": "signpost",
-          "x": 64,
-          "y": 160,
-          "parameters": [],
-          "dialogue": {
-            "type": "template",
-            "id": 94
-          }
-        },
-        {
-          "kind": "world-cave",
-          "x": 160,
-          "y": 160,
-          "parameters": []
-        },
-        {
-          "kind": "signpost",
-          "x": 144,
-          "y": 192,
-          "parameters": [],
-          "dialogue": {
-            "type": "template",
-            "id": 95
-          }
-        },
-        {
-          "kind": "world-cave",
-          "x": 240,
-          "y": 272,
-          "parameters": []
-        },
-        {
-          "kind": "signpost",
-          "x": 224,
-          "y": 304,
-          "parameters": [],
-          "dialogue": {
-            "type": "template",
-            "id": 96
-          }
         }
       ],
       "exits": [
         {
-          "x": 8,
-          "y": 15,
+          "x": 7,
+          "y": 17,
           "targetStageId": 1,
           "targetX": 12,
           "targetY": 19,
           "direction": "back"
         },
         {
-          "x": 7,
-          "y": 13,
+          "x": 6,
+          "y": 7,
           "targetStageId": 3,
           "targetX": 9,
           "targetY": 15,
           "direction": "back"
         },
         {
-          "x": 12,
+          "x": 23,
           "y": 12,
           "targetStageId": 4,
           "targetX": 9,
@@ -1551,50 +1034,30 @@
           "direction": "back"
         },
         {
-          "x": 23,
-          "y": 4,
+          "x": 24,
+          "y": 0,
           "targetStageId": 6,
-          "targetX": 1,
-          "targetY": 16,
-          "direction": "back"
-        },
-        {
-          "x": 5,
-          "y": 10,
-          "targetStageId": 18,
           "targetX": 9,
-          "targetY": 15,
-          "direction": "back"
-        },
-        {
-          "x": 10,
-          "y": 10,
-          "targetStageId": 20,
-          "targetX": 9,
-          "targetY": 15,
-          "direction": "back"
-        },
-        {
-          "x": 15,
-          "y": 17,
-          "targetStageId": 22,
-          "targetX": 9,
-          "targetY": 15,
+          "targetY": 30,
           "direction": "back"
         }
       ],
       "encounter": {
         "enabled": true,
         "enemyId": 1,
-        "rate": 6,
+        "rate": 4,
         "enemies": [
           {
             "enemyId": 1,
-            "weight": 70
+            "weight": 50
           },
           {
             "enemyId": 2,
             "weight": 30
+          },
+          {
+            "enemyId": 3,
+            "weight": 20
           }
         ]
       }
@@ -1855,8 +1318,8 @@
           "x": 9,
           "y": 16,
           "targetStageId": 2,
-          "targetX": 7,
-          "targetY": 14,
+          "targetX": 6,
+          "targetY": 8,
           "direction": "front"
         }
       ],
@@ -2063,7 +1526,7 @@
           "x": 9,
           "y": 16,
           "targetStageId": 2,
-          "targetX": 12,
+          "targetX": 23,
           "targetY": 13,
           "direction": "front"
         }
@@ -2275,11 +1738,26 @@
           "x": 8,
           "y": 18,
           "targetStageId": 10,
-          "targetX": 24,
-          "targetY": 6,
+          "targetX": 26,
+          "targetY": 5,
           "direction": "front"
         }
-      ]
+      ],
+      "encounter": {
+        "enabled": true,
+        "enemyId": 8,
+        "rate": 8,
+        "enemies": [
+          {
+            "enemyId": 8,
+            "weight": 60
+          },
+          {
+            "enemyId": 14,
+            "weight": 40
+          }
+        ]
+      }
     },
     {
       "id": 6,
@@ -2287,8 +1765,8 @@
       "width": 32,
       "height": 32,
       "spawn": {
-        "x": 112,
-        "y": 256
+        "x": 144,
+        "y": 464
       },
       "spawnAnchor": "frame",
       "residentAnchor": "frame",
@@ -2299,142 +1777,485 @@
         "rectangles": [
           {
             "tile": "sand",
-            "x": 4,
+            "x": 8,
             "y": 1,
-            "width": 24,
-            "height": 30
+            "width": 6,
+            "height": 1
           },
           {
             "tile": "sand",
-            "x": 1,
-            "y": 6,
-            "width": 30,
-            "height": 20
+            "x": 5,
+            "y": 2,
+            "width": 3,
+            "height": 1
+          },
+          {
+            "tile": "grass",
+            "x": 8,
+            "y": 2,
+            "width": 6,
+            "height": 1
+          },
+          {
+            "tile": "sand",
+            "x": 14,
+            "y": 2,
+            "width": 5,
+            "height": 1
+          },
+          {
+            "tile": "sand",
+            "x": 4,
+            "y": 3,
+            "width": 1,
+            "height": 3
           },
           {
             "tile": "grass",
             "x": 5,
-            "y": 2,
-            "width": 22,
-            "height": 28
+            "y": 3,
+            "width": 1,
+            "height": 3
           },
           {
-            "tile": "grass",
-            "x": 2,
-            "y": 7,
-            "width": 28,
-            "height": 18
-          },
-          {
-            "tile": "sand",
-            "x": 13,
-            "y": 2,
+            "tile": "world-mountain",
+            "x": 6,
+            "y": 3,
             "width": 5,
-            "height": 28
-          },
-          {
-            "tile": "sea",
-            "x": 14,
-            "y": 1,
-            "width": 3,
-            "height": 30
-          },
-          {
-            "tile": "world-forest",
-            "x": 3,
-            "y": 8,
-            "width": 3,
             "height": 5
           },
           {
-            "tile": "world-forest",
-            "x": 18,
+            "tile": "grass",
+            "x": 11,
+            "y": 3,
+            "width": 8,
+            "height": 1
+          },
+          {
+            "tile": "sand",
+            "x": 19,
+            "y": 3,
+            "width": 5,
+            "height": 1
+          },
+          {
+            "tile": "grass",
+            "x": 11,
             "y": 4,
             "width": 5,
             "height": 4
           },
           {
-            "tile": "world-forest",
+            "tile": "grass",
             "x": 18,
-            "y": 21,
+            "y": 4,
             "width": 6,
-            "height": 6
+            "height": 1
           },
           {
-            "tile": "world-mountain",
-            "x": 10,
-            "y": 3,
+            "tile": "sand",
+            "x": 24,
+            "y": 4,
             "width": 3,
+            "height": 1
+          },
+          {
+            "tile": "grass",
+            "x": 18,
+            "y": 5,
+            "width": 2,
             "height": 8
           },
           {
-            "tile": "world-mountain",
-            "x": 25,
-            "y": 21,
-            "width": 3,
+            "tile": "world-forest",
+            "x": 20,
+            "y": 5,
+            "width": 7,
+            "height": 5
+          },
+          {
+            "tile": "sand",
+            "x": 27,
+            "y": 5,
+            "width": 1,
+            "height": 3
+          },
+          {
+            "tile": "sand",
+            "x": 3,
+            "y": 6,
+            "width": 1,
+            "height": 3
+          },
+          {
+            "tile": "grass",
+            "x": 4,
+            "y": 6,
+            "width": 2,
+            "height": 2
+          },
+          {
+            "tile": "grass",
+            "x": 4,
+            "y": 8,
+            "width": 12,
+            "height": 1
+          },
+          {
+            "tile": "grass",
+            "x": 27,
+            "y": 8,
+            "width": 1,
+            "height": 3
+          },
+          {
+            "tile": "sand",
+            "x": 28,
+            "y": 8,
+            "width": 1,
+            "height": 3
+          },
+          {
+            "tile": "sand",
+            "x": 2,
+            "y": 9,
+            "width": 1,
+            "height": 16
+          },
+          {
+            "tile": "grass",
+            "x": 3,
+            "y": 9,
+            "width": 13,
             "height": 4
           },
           {
-            "tile": "dirt",
-            "x": 7,
-            "y": 4,
-            "width": 1,
-            "height": 13
+            "tile": "world-forest",
+            "x": 20,
+            "y": 10,
+            "width": 4,
+            "height": 3
           },
           {
             "tile": "dirt",
             "x": 24,
-            "y": 8,
+            "y": 10,
             "width": 1,
-            "height": 9
+            "height": 10
           },
           {
-            "tile": "dirt",
-            "x": 0,
-            "y": 16,
-            "width": 32,
-            "height": 1
+            "tile": "world-forest",
+            "x": 25,
+            "y": 10,
+            "width": 2,
+            "height": 3
           },
           {
-            "tile": "bridge",
-            "x": 14,
-            "y": 16,
+            "tile": "grass",
+            "x": 27,
+            "y": 11,
+            "width": 2,
+            "height": 2
+          },
+          {
+            "tile": "sand",
+            "x": 29,
+            "y": 11,
+            "width": 1,
+            "height": 8
+          },
+          {
+            "tile": "grass",
+            "x": 3,
+            "y": 13,
+            "width": 1,
+            "height": 4
+          },
+          {
+            "tile": "world-forest",
+            "x": 4,
+            "y": 13,
+            "width": 4,
+            "height": 4
+          },
+          {
+            "tile": "grass",
+            "x": 8,
+            "y": 13,
+            "width": 8,
+            "height": 4
+          },
+          {
+            "tile": "grass",
+            "x": 18,
+            "y": 13,
+            "width": 6,
+            "height": 7
+          },
+          {
+            "tile": "grass",
+            "x": 25,
+            "y": 13,
+            "width": 4,
+            "height": 6
+          },
+          {
+            "tile": "grass",
+            "x": 3,
+            "y": 17,
+            "width": 13,
+            "height": 3
+          },
+          {
+            "tile": "grass",
+            "x": 25,
+            "y": 19,
             "width": 3,
             "height": 1
           },
           {
+            "tile": "sand",
+            "x": 28,
+            "y": 19,
+            "width": 1,
+            "height": 1
+          },
+          {
+            "tile": "grass",
+            "x": 3,
+            "y": 20,
+            "width": 6,
+            "height": 5
+          },
+          {
             "tile": "dirt",
-            "x": 7,
-            "y": 0,
+            "x": 9,
+            "y": 20,
+            "width": 7,
+            "height": 1
+          },
+          {
+            "tile": "bridge",
+            "x": 16,
+            "y": 20,
+            "width": 2,
+            "height": 1
+          },
+          {
+            "tile": "dirt",
+            "x": 18,
+            "y": 20,
+            "width": 14,
+            "height": 1
+          },
+          {
+            "tile": "dirt",
+            "x": 9,
+            "y": 21,
+            "width": 1,
+            "height": 11
+          },
+          {
+            "tile": "grass",
+            "x": 10,
+            "y": 21,
+            "width": 6,
+            "height": 7
+          },
+          {
+            "tile": "grass",
+            "x": 18,
+            "y": 21,
+            "width": 10,
+            "height": 4
+          },
+          {
+            "tile": "sand",
+            "x": 28,
+            "y": 21,
             "width": 1,
             "height": 5
+          },
+          {
+            "tile": "sand",
+            "x": 3,
+            "y": 25,
+            "width": 1,
+            "height": 1
+          },
+          {
+            "tile": "grass",
+            "x": 4,
+            "y": 25,
+            "width": 5,
+            "height": 1
+          },
+          {
+            "tile": "grass",
+            "x": 18,
+            "y": 25,
+            "width": 2,
+            "height": 3
+          },
+          {
+            "tile": "world-forest",
+            "x": 20,
+            "y": 25,
+            "width": 4,
+            "height": 3
+          },
+          {
+            "tile": "grass",
+            "x": 24,
+            "y": 25,
+            "width": 4,
+            "height": 1
+          },
+          {
+            "tile": "sand",
+            "x": 4,
+            "y": 26,
+            "width": 1,
+            "height": 1
+          },
+          {
+            "tile": "grass",
+            "x": 5,
+            "y": 26,
+            "width": 4,
+            "height": 1
+          },
+          {
+            "tile": "grass",
+            "x": 24,
+            "y": 26,
+            "width": 3,
+            "height": 1
+          },
+          {
+            "tile": "sand",
+            "x": 27,
+            "y": 26,
+            "width": 2,
+            "height": 1
+          },
+          {
+            "tile": "sand",
+            "x": 5,
+            "y": 27,
+            "width": 1,
+            "height": 1
+          },
+          {
+            "tile": "grass",
+            "x": 6,
+            "y": 27,
+            "width": 3,
+            "height": 1
+          },
+          {
+            "tile": "sand",
+            "x": 24,
+            "y": 27,
+            "width": 3,
+            "height": 1
+          },
+          {
+            "tile": "sand",
+            "x": 6,
+            "y": 28,
+            "width": 1,
+            "height": 1
+          },
+          {
+            "tile": "grass",
+            "x": 7,
+            "y": 28,
+            "width": 2,
+            "height": 1
+          },
+          {
+            "tile": "grass",
+            "x": 10,
+            "y": 28,
+            "width": 11,
+            "height": 1
+          },
+          {
+            "tile": "sand",
+            "x": 21,
+            "y": 28,
+            "width": 3,
+            "height": 1
+          },
+          {
+            "tile": "sand",
+            "x": 7,
+            "y": 29,
+            "width": 1,
+            "height": 1
+          },
+          {
+            "tile": "grass",
+            "x": 8,
+            "y": 29,
+            "width": 1,
+            "height": 1
+          },
+          {
+            "tile": "grass",
+            "x": 10,
+            "y": 29,
+            "width": 4,
+            "height": 1
+          },
+          {
+            "tile": "sand",
+            "x": 14,
+            "y": 29,
+            "width": 7,
+            "height": 1
+          },
+          {
+            "tile": "sand",
+            "x": 8,
+            "y": 30,
+            "width": 1,
+            "height": 1
+          },
+          {
+            "tile": "sand",
+            "x": 10,
+            "y": 30,
+            "width": 4,
+            "height": 1
           }
         ]
       },
       "entities": [
         {
           "kind": "world-town",
-          "x": 112,
-          "y": 160,
+          "x": 160,
+          "y": 320,
           "parameters": []
         },
         {
           "kind": "world-forest-entrance",
           "x": 384,
-          "y": 144,
+          "y": 160,
           "parameters": []
         },
         {
           "kind": "treasure-chest",
-          "x": 64,
-          "y": 336,
+          "x": 96,
+          "y": 368,
           "parameters": [],
           "itemId": 22
         },
         {
           "kind": "signpost",
-          "x": 128,
-          "y": 48,
+          "x": 160,
+          "y": 384,
           "parameters": [],
           "dialogue": {
             "type": "template",
@@ -2444,16 +2265,16 @@
       ],
       "exits": [
         {
-          "x": 0,
-          "y": 16,
+          "x": 9,
+          "y": 31,
           "targetStageId": 2,
-          "targetX": 23,
-          "targetY": 5,
+          "targetX": 24,
+          "targetY": 1,
           "direction": "front"
         },
         {
-          "x": 7,
-          "y": 10,
+          "x": 10,
+          "y": 20,
           "targetStageId": 7,
           "targetX": 12,
           "targetY": 19,
@@ -2461,7 +2282,7 @@
         },
         {
           "x": 24,
-          "y": 9,
+          "y": 10,
           "targetStageId": 8,
           "targetX": 15,
           "targetY": 28,
@@ -2469,21 +2290,36 @@
         },
         {
           "x": 31,
-          "y": 16,
+          "y": 20,
           "targetStageId": 10,
           "targetX": 1,
-          "targetY": 16,
-          "direction": "back"
-        },
-        {
-          "x": 7,
-          "y": 0,
-          "targetStageId": 15,
-          "targetX": 15,
-          "targetY": 30,
+          "targetY": 20,
           "direction": "back"
         }
-      ]
+      ],
+      "encounter": {
+        "enabled": true,
+        "enemyId": 6,
+        "rate": 5,
+        "enemies": [
+          {
+            "enemyId": 6,
+            "weight": 40
+          },
+          {
+            "enemyId": 7,
+            "weight": 30
+          },
+          {
+            "enemyId": 18,
+            "weight": 20
+          },
+          {
+            "enemyId": 3,
+            "weight": 10
+          }
+        ]
+      }
     },
     {
       "id": 7,
@@ -2836,8 +2672,8 @@
           "x": 12,
           "y": 20,
           "targetStageId": 6,
-          "targetX": 7,
-          "targetY": 11,
+          "targetX": 10,
+          "targetY": 21,
           "direction": "front"
         },
         {
@@ -3132,7 +2968,7 @@
           "y": 29,
           "targetStageId": 6,
           "targetX": 24,
-          "targetY": 10,
+          "targetY": 11,
           "direction": "front"
         },
         {
@@ -3146,20 +2982,24 @@
       ],
       "encounter": {
         "enabled": true,
-        "enemyId": 1,
-        "rate": 9,
+        "enemyId": 6,
+        "rate": 5,
         "enemies": [
           {
-            "enemyId": 1,
-            "weight": 5
+            "enemyId": 6,
+            "weight": 40
           },
           {
-            "enemyId": 2,
-            "weight": 3
+            "enemyId": 7,
+            "weight": 30
+          },
+          {
+            "enemyId": 18,
+            "weight": 20
           },
           {
             "enemyId": 3,
-            "weight": 2
+            "weight": 10
           }
         ]
       }
@@ -3523,23 +3363,23 @@
           "x": 15,
           "y": 28,
           "targetStageId": 10,
-          "targetX": 7,
-          "targetY": 9,
+          "targetX": 8,
+          "targetY": 7,
           "direction": "front"
         }
       ],
       "encounter": {
         "enabled": true,
-        "enemyId": 5,
-        "rate": 12,
+        "enemyId": 8,
+        "rate": 6,
         "enemies": [
           {
-            "enemyId": 5,
-            "weight": 50
+            "enemyId": 8,
+            "weight": 40
           },
           {
-            "enemyId": 6,
-            "weight": 30
+            "enemyId": 19,
+            "weight": 35
           },
           {
             "enemyId": 7,
@@ -3558,8 +3398,8 @@
       "width": 32,
       "height": 32,
       "spawn": {
-        "x": 112,
-        "y": 256
+        "x": 16,
+        "y": 304
       },
       "spawnAnchor": "frame",
       "residentAnchor": "frame",
@@ -3569,204 +3409,599 @@
         "default": "sea",
         "rectangles": [
           {
-            "tile": "sand",
-            "x": 3,
-            "y": 2,
-            "width": 26,
-            "height": 28
-          },
-          {
-            "tile": "sand",
-            "x": 1,
-            "y": 12,
-            "width": 30,
-            "height": 11
-          },
-          {
-            "tile": "grass",
-            "x": 4,
-            "y": 3,
-            "width": 24,
-            "height": 26
-          },
-          {
-            "tile": "grass",
-            "x": 2,
-            "y": 13,
-            "width": 28,
-            "height": 9
-          },
-          {
-            "tile": "sand",
+            "tile": "dirt",
             "x": 12,
-            "y": 3,
-            "width": 6,
-            "height": 26
-          },
-          {
-            "tile": "sea",
-            "x": 13,
-            "y": 2,
-            "width": 4,
-            "height": 28
-          },
-          {
-            "tile": "world-mountain",
-            "x": 4,
-            "y": 3,
-            "width": 7,
-            "height": 3
-          },
-          {
-            "tile": "world-mountain",
-            "x": 9,
-            "y": 6,
-            "width": 3,
-            "height": 5
-          },
-          {
-            "tile": "world-mountain",
-            "x": 18,
-            "y": 5,
-            "width": 3,
-            "height": 8
-          },
-          {
-            "tile": "world-mountain",
-            "x": 21,
-            "y": 3,
-            "width": 6,
-            "height": 2
-          },
-          {
-            "tile": "world-forest",
-            "x": 4,
-            "y": 19,
-            "width": 6,
-            "height": 5
-          },
-          {
-            "tile": "world-forest",
-            "x": 20,
-            "y": 25,
-            "width": 7,
-            "height": 3
-          },
-          {
-            "tile": "sea",
-            "x": 25,
-            "y": 10,
-            "width": 4,
-            "height": 3
-          },
-          {
-            "tile": "dirt",
-            "x": 7,
-            "y": 7,
+            "y": 0,
             "width": 1,
-            "height": 10
-          },
-          {
-            "tile": "dirt",
-            "x": 24,
-            "y": 5,
-            "width": 1,
-            "height": 19
-          },
-          {
-            "tile": "dirt",
-            "x": 0,
-            "y": 16,
-            "width": 25,
-            "height": 1
-          },
-          {
-            "tile": "bridge",
-            "x": 13,
-            "y": 16,
-            "width": 4,
             "height": 1
           },
           {
             "tile": "dirt",
             "x": 8,
+            "y": 1,
+            "width": 5,
+            "height": 1
+          },
+          {
+            "tile": "sand",
+            "x": 5,
+            "y": 2,
+            "width": 3,
+            "height": 1
+          },
+          {
+            "tile": "dirt",
+            "x": 8,
+            "y": 2,
+            "width": 1,
+            "height": 15
+          },
+          {
+            "tile": "sand",
+            "x": 9,
+            "y": 2,
+            "width": 3,
+            "height": 1
+          },
+          {
+            "tile": "sand",
+            "x": 24,
+            "y": 2,
+            "width": 6,
+            "height": 1
+          },
+          {
+            "tile": "sand",
+            "x": 5,
+            "y": 3,
+            "width": 1,
+            "height": 1
+          },
+          {
+            "tile": "grass",
+            "x": 6,
+            "y": 3,
+            "width": 2,
+            "height": 1
+          },
+          {
+            "tile": "grass",
+            "x": 9,
+            "y": 3,
+            "width": 2,
+            "height": 5
+          },
+          {
+            "tile": "sand",
+            "x": 11,
+            "y": 3,
+            "width": 1,
+            "height": 5
+          },
+          {
+            "tile": "world-mountain",
+            "x": 14,
+            "y": 3,
+            "width": 7,
+            "height": 10
+          },
+          {
+            "tile": "sand",
+            "x": 24,
+            "y": 3,
+            "width": 1,
+            "height": 5
+          },
+          {
+            "tile": "grass",
+            "x": 25,
+            "y": 3,
+            "width": 4,
+            "height": 1
+          },
+          {
+            "tile": "sand",
+            "x": 29,
+            "y": 3,
+            "width": 1,
+            "height": 5
+          },
+          {
+            "tile": "sand",
+            "x": 4,
+            "y": 4,
+            "width": 1,
+            "height": 5
+          },
+          {
+            "tile": "grass",
+            "x": 5,
+            "y": 4,
+            "width": 3,
+            "height": 5
+          },
+          {
+            "tile": "grass",
+            "x": 25,
+            "y": 4,
+            "width": 1,
+            "height": 4
+          },
+          {
+            "tile": "dirt",
+            "x": 26,
+            "y": 4,
+            "width": 1,
+            "height": 5
+          },
+          {
+            "tile": "grass",
+            "x": 27,
+            "y": 4,
+            "width": 2,
+            "height": 4
+          },
+          {
+            "tile": "grass",
+            "x": 9,
+            "y": 8,
+            "width": 3,
+            "height": 5
+          },
+          {
+            "tile": "sand",
+            "x": 12,
+            "y": 8,
+            "width": 1,
+            "height": 5
+          },
+          {
+            "tile": "sand",
+            "x": 24,
+            "y": 8,
+            "width": 2,
+            "height": 1
+          },
+          {
+            "tile": "sand",
+            "x": 27,
+            "y": 8,
+            "width": 3,
+            "height": 1
+          },
+          {
+            "tile": "sand",
+            "x": 3,
+            "y": 9,
+            "width": 1,
+            "height": 5
+          },
+          {
+            "tile": "grass",
+            "x": 4,
+            "y": 9,
+            "width": 4,
+            "height": 5
+          },
+          {
+            "tile": "bridge",
+            "x": 26,
+            "y": 9,
+            "width": 1,
+            "height": 5
+          },
+          {
+            "tile": "grass",
+            "x": 9,
+            "y": 13,
+            "width": 4,
+            "height": 1
+          },
+          {
+            "tile": "sand",
+            "x": 13,
+            "y": 13,
+            "width": 5,
+            "height": 1
+          },
+          {
+            "tile": "sand",
+            "x": 2,
+            "y": 14,
+            "width": 1,
+            "height": 6
+          },
+          {
+            "tile": "grass",
+            "x": 3,
+            "y": 14,
+            "width": 5,
+            "height": 3
+          },
+          {
+            "tile": "grass",
+            "x": 9,
+            "y": 14,
+            "width": 9,
+            "height": 1
+          },
+          {
+            "tile": "sand",
+            "x": 18,
+            "y": 14,
+            "width": 7,
+            "height": 1
+          },
+          {
+            "tile": "dirt",
+            "x": 26,
+            "y": 14,
+            "width": 1,
+            "height": 6
+          },
+          {
+            "tile": "grass",
+            "x": 9,
+            "y": 15,
+            "width": 16,
+            "height": 1
+          },
+          {
+            "tile": "sand",
+            "x": 25,
+            "y": 15,
+            "width": 1,
+            "height": 1
+          },
+          {
+            "tile": "sand",
+            "x": 27,
+            "y": 15,
+            "width": 1,
+            "height": 1
+          },
+          {
+            "tile": "grass",
+            "x": 9,
+            "y": 16,
+            "width": 17,
+            "height": 4
+          },
+          {
+            "tile": "grass",
+            "x": 27,
+            "y": 16,
+            "width": 1,
+            "height": 1
+          },
+          {
+            "tile": "sand",
+            "x": 28,
+            "y": 16,
+            "width": 2,
+            "height": 1
+          },
+          {
+            "tile": "grass",
+            "x": 3,
+            "y": 17,
+            "width": 3,
+            "height": 1
+          },
+          {
+            "tile": "dirt",
+            "x": 6,
+            "y": 17,
+            "width": 3,
+            "height": 1
+          },
+          {
+            "tile": "grass",
+            "x": 27,
+            "y": 17,
+            "width": 2,
+            "height": 4
+          },
+          {
+            "tile": "sand",
+            "x": 29,
             "y": 17,
             "width": 1,
-            "height": 11
+            "height": 5
+          },
+          {
+            "tile": "grass",
+            "x": 3,
+            "y": 18,
+            "width": 5,
+            "height": 2
+          },
+          {
+            "tile": "dirt",
+            "x": 8,
+            "y": 18,
+            "width": 1,
+            "height": 2
+          },
+          {
+            "tile": "dirt",
+            "x": 0,
+            "y": 20,
+            "width": 27,
+            "height": 1
+          },
+          {
+            "tile": "sand",
+            "x": 2,
+            "y": 21,
+            "width": 1,
+            "height": 1
+          },
+          {
+            "tile": "grass",
+            "x": 3,
+            "y": 21,
+            "width": 1,
+            "height": 1
+          },
+          {
+            "tile": "world-forest",
+            "x": 4,
+            "y": 21,
+            "width": 3,
+            "height": 3
+          },
+          {
+            "tile": "grass",
+            "x": 7,
+            "y": 21,
+            "width": 1,
+            "height": 3
+          },
+          {
+            "tile": "dirt",
+            "x": 8,
+            "y": 21,
+            "width": 1,
+            "height": 6
+          },
+          {
+            "tile": "grass",
+            "x": 9,
+            "y": 21,
+            "width": 12,
+            "height": 4
+          },
+          {
+            "tile": "dirt",
+            "x": 21,
+            "y": 21,
+            "width": 1,
+            "height": 4
+          },
+          {
+            "tile": "grass",
+            "x": 22,
+            "y": 21,
+            "width": 7,
+            "height": 1
+          },
+          {
+            "tile": "sand",
+            "x": 3,
+            "y": 22,
+            "width": 1,
+            "height": 5
+          },
+          {
+            "tile": "grass",
+            "x": 22,
+            "y": 22,
+            "width": 6,
+            "height": 3
+          },
+          {
+            "tile": "sand",
+            "x": 28,
+            "y": 22,
+            "width": 1,
+            "height": 5
+          },
+          {
+            "tile": "grass",
+            "x": 4,
+            "y": 24,
+            "width": 4,
+            "height": 3
+          },
+          {
+            "tile": "grass",
+            "x": 9,
+            "y": 25,
+            "width": 19,
+            "height": 1
+          },
+          {
+            "tile": "grass",
+            "x": 9,
+            "y": 26,
+            "width": 10,
+            "height": 1
+          },
+          {
+            "tile": "world-forest",
+            "x": 19,
+            "y": 26,
+            "width": 5,
+            "height": 2
+          },
+          {
+            "tile": "grass",
+            "x": 24,
+            "y": 26,
+            "width": 4,
+            "height": 1
+          },
+          {
+            "tile": "sand",
+            "x": 3,
+            "y": 27,
+            "width": 4,
+            "height": 1
+          },
+          {
+            "tile": "grass",
+            "x": 7,
+            "y": 27,
+            "width": 12,
+            "height": 1
+          },
+          {
+            "tile": "grass",
+            "x": 24,
+            "y": 27,
+            "width": 2,
+            "height": 1
+          },
+          {
+            "tile": "sand",
+            "x": 26,
+            "y": 27,
+            "width": 3,
+            "height": 1
+          },
+          {
+            "tile": "sand",
+            "x": 7,
+            "y": 28,
+            "width": 7,
+            "height": 1
+          },
+          {
+            "tile": "grass",
+            "x": 14,
+            "y": 28,
+            "width": 7,
+            "height": 1
+          },
+          {
+            "tile": "sand",
+            "x": 21,
+            "y": 28,
+            "width": 5,
+            "height": 1
+          },
+          {
+            "tile": "sand",
+            "x": 14,
+            "y": 29,
+            "width": 7,
+            "height": 1
           }
         ]
       },
       "entities": [
         {
           "kind": "world-cave",
-          "x": 112,
-          "y": 128,
+          "x": 128,
+          "y": 96,
           "parameters": []
         },
         {
           "kind": "world-demon-castle",
-          "x": 384,
-          "y": 80,
+          "x": 416,
+          "y": 64,
           "parameters": []
         },
         {
           "kind": "world-ruins",
-          "x": 384,
-          "y": 352,
-          "parameters": []
-        },
-        {
-          "kind": "treasure-chest",
-          "x": 80,
+          "x": 336,
           "y": 384,
-          "parameters": [],
-          "itemId": 19
+          "parameters": []
         },
         {
           "kind": "world-town",
           "x": 128,
-          "y": 432,
+          "y": 416,
           "parameters": []
         },
         {
+          "kind": "treasure-chest",
+          "x": 176,
+          "y": 400,
+          "parameters": [],
+          "itemId": 19
+        },
+        {
           "kind": "signpost",
-          "x": 368,
-          "y": 256,
+          "x": 144,
+          "y": 320,
           "parameters": [],
           "dialogue": {
             "type": "template",
             "id": 65
+          }
+        },
+        {
+          "kind": "demon-guard",
+          "x": 416,
+          "y": 176,
+          "parameters": [],
+          "dialogue": {
+            "type": "template",
+            "id": 78
+          },
+          "battleEvent": {
+            "enemyId": 8,
+            "once": true,
+            "clear": false
+          }
+        },
+        {
+          "kind": "world-forest-entrance",
+          "x": 96,
+          "y": 272,
+          "parameters": []
+        },
+        {
+          "kind": "signpost",
+          "x": 80,
+          "y": 304,
+          "parameters": [],
+          "dialogue": {
+            "type": "template",
+            "id": 94
           }
         }
       ],
       "exits": [
         {
           "x": 0,
-          "y": 16,
+          "y": 20,
           "targetStageId": 6,
           "targetX": 30,
-          "targetY": 16,
+          "targetY": 20,
           "direction": "front"
         },
         {
-          "x": 7,
-          "y": 8,
+          "x": 8,
+          "y": 6,
           "targetStageId": 9,
           "targetX": 15,
           "targetY": 27,
           "direction": "back"
         },
         {
-          "x": 24,
-          "y": 22,
+          "x": 21,
+          "y": 24,
           "targetStageId": 11,
           "targetX": 10,
           "targetY": 17,
           "direction": "back"
         },
         {
-          "x": 24,
-          "y": 5,
+          "x": 26,
+          "y": 4,
           "targetStageId": 5,
           "targetX": 8,
           "targetY": 17,
@@ -3774,13 +4009,52 @@
         },
         {
           "x": 8,
-          "y": 27,
+          "y": 26,
           "targetStageId": 13,
           "targetX": 12,
           "targetY": 19,
           "direction": "back"
+        },
+        {
+          "x": 12,
+          "y": 0,
+          "targetStageId": 15,
+          "targetX": 15,
+          "targetY": 30,
+          "direction": "back"
+        },
+        {
+          "x": 6,
+          "y": 17,
+          "targetStageId": 18,
+          "targetX": 9,
+          "targetY": 15,
+          "direction": "back"
         }
-      ]
+      ],
+      "encounter": {
+        "enabled": true,
+        "enemyId": 8,
+        "rate": 6,
+        "enemies": [
+          {
+            "enemyId": 8,
+            "weight": 40
+          },
+          {
+            "enemyId": 19,
+            "weight": 35
+          },
+          {
+            "enemyId": 7,
+            "weight": 20
+          },
+          {
+            "enemyId": 10,
+            "weight": 5
+          }
+        ]
+      }
     },
     {
       "id": 11,
@@ -3975,11 +4249,30 @@
           "x": 10,
           "y": 18,
           "targetStageId": 10,
-          "targetX": 24,
-          "targetY": 23,
+          "targetX": 21,
+          "targetY": 25,
           "direction": "front"
         }
-      ]
+      ],
+      "encounter": {
+        "enabled": true,
+        "enemyId": 8,
+        "rate": 8,
+        "enemies": [
+          {
+            "enemyId": 8,
+            "weight": 50
+          },
+          {
+            "enemyId": 19,
+            "weight": 30
+          },
+          {
+            "enemyId": 14,
+            "weight": 20
+          }
+        ]
+      }
     },
     {
       "id": 12,
@@ -4413,7 +4706,7 @@
           "y": 20,
           "targetStageId": 10,
           "targetX": 8,
-          "targetY": 28,
+          "targetY": 27,
           "direction": "front"
         }
       ]
@@ -4629,173 +4922,555 @@
         "rectangles": [
           {
             "tile": "sand",
-            "x": 3,
+            "x": 15,
             "y": 1,
-            "width": 26,
-            "height": 30
+            "width": 9,
+            "height": 1
+          },
+          {
+            "tile": "sand",
+            "x": 6,
+            "y": 2,
+            "width": 9,
+            "height": 1
           },
           {
             "tile": "grass",
-            "x": 4,
+            "x": 15,
             "y": 2,
-            "width": 24,
-            "height": 28
+            "width": 9,
+            "height": 1
           },
           {
-            "tile": "world-mountain",
+            "tile": "sand",
+            "x": 24,
+            "y": 2,
+            "width": 1,
+            "height": 1
+          },
+          {
+            "tile": "ember-ground",
             "x": 4,
+            "y": 3,
+            "width": 6,
+            "height": 2
+          },
+          {
+            "tile": "grass",
+            "x": 10,
             "y": 3,
             "width": 2,
             "height": 6
           },
           {
             "tile": "world-mountain",
-            "x": 28,
+            "x": 12,
+            "y": 3,
+            "width": 5,
+            "height": 12
+          },
+          {
+            "tile": "grass",
+            "x": 17,
             "y": 3,
             "width": 1,
             "height": 8
           },
           {
             "tile": "world-mountain",
-            "x": 4,
-            "y": 22,
+            "x": 18,
+            "y": 3,
             "width": 3,
-            "height": 7
+            "height": 8
           },
           {
-            "tile": "world-forest",
-            "x": 8,
+            "tile": "grass",
+            "x": 21,
             "y": 3,
             "width": 4,
-            "height": 3
-          },
-          {
-            "tile": "world-forest",
-            "x": 18,
-            "y": 25,
-            "width": 4,
-            "height": 3
-          },
-          {
-            "tile": "world-forest",
-            "x": 19,
-            "y": 8,
-            "width": 4,
-            "height": 3
-          },
-          {
-            "tile": "sea",
-            "x": 3,
-            "y": 14,
-            "width": 26,
-            "height": 5
-          },
-          {
-            "tile": "sand",
-            "x": 3,
-            "y": 13,
-            "width": 26,
             "height": 1
           },
           {
             "tile": "sand",
+            "x": 25,
+            "y": 3,
+            "width": 1,
+            "height": 1
+          },
+          {
+            "tile": "grass",
+            "x": 21,
+            "y": 4,
+            "width": 1,
+            "height": 7
+          },
+          {
+            "tile": "ice-ground",
+            "x": 22,
+            "y": 4,
+            "width": 6,
+            "height": 4
+          },
+          {
+            "tile": "ember-ground",
+            "x": 4,
+            "y": 5,
+            "width": 3,
+            "height": 4
+          },
+          {
+            "tile": "dirt",
+            "x": 7,
+            "y": 5,
+            "width": 1,
+            "height": 7
+          },
+          {
+            "tile": "ember-ground",
+            "x": 8,
+            "y": 5,
+            "width": 2,
+            "height": 4
+          },
+          {
+            "tile": "sand",
+            "x": 28,
+            "y": 7,
+            "width": 1,
+            "height": 7
+          },
+          {
+            "tile": "ice-ground",
+            "x": 22,
+            "y": 8,
+            "width": 3,
+            "height": 3
+          },
+          {
+            "tile": "dirt",
+            "x": 25,
+            "y": 8,
+            "width": 1,
+            "height": 7
+          },
+          {
+            "tile": "ice-ground",
+            "x": 26,
+            "y": 8,
+            "width": 2,
+            "height": 3
+          },
+          {
+            "tile": "sand",
             "x": 3,
-            "y": 19,
-            "width": 26,
+            "y": 9,
+            "width": 1,
+            "height": 3
+          },
+          {
+            "tile": "grass",
+            "x": 4,
+            "y": 9,
+            "width": 3,
+            "height": 3
+          },
+          {
+            "tile": "grass",
+            "x": 8,
+            "y": 9,
+            "width": 4,
+            "height": 3
+          },
+          {
+            "tile": "grass",
+            "x": 17,
+            "y": 11,
+            "width": 8,
+            "height": 4
+          },
+          {
+            "tile": "grass",
+            "x": 26,
+            "y": 11,
+            "width": 2,
+            "height": 3
+          },
+          {
+            "tile": "sand",
+            "x": 2,
+            "y": 12,
+            "width": 1,
+            "height": 4
+          },
+          {
+            "tile": "grass",
+            "x": 3,
+            "y": 12,
+            "width": 4,
             "height": 1
           },
           {
             "tile": "dirt",
-            "x": 15,
-            "y": 5,
+            "x": 7,
+            "y": 12,
+            "width": 4,
+            "height": 1
+          },
+          {
+            "tile": "grass",
+            "x": 11,
+            "y": 12,
             "width": 1,
-            "height": 26
+            "height": 3
+          },
+          {
+            "tile": "grass",
+            "x": 3,
+            "y": 13,
+            "width": 7,
+            "height": 3
+          },
+          {
+            "tile": "dirt",
+            "x": 10,
+            "y": 13,
+            "width": 1,
+            "height": 8
+          },
+          {
+            "tile": "grass",
+            "x": 26,
+            "y": 14,
+            "width": 3,
+            "height": 2
+          },
+          {
+            "tile": "sand",
+            "x": 29,
+            "y": 14,
+            "width": 1,
+            "height": 7
+          },
+          {
+            "tile": "grass",
+            "x": 11,
+            "y": 15,
+            "width": 12,
+            "height": 1
+          },
+          {
+            "tile": "dirt",
+            "x": 23,
+            "y": 15,
+            "width": 3,
+            "height": 1
+          },
+          {
+            "tile": "sand",
+            "x": 3,
+            "y": 16,
+            "width": 1,
+            "height": 3
+          },
+          {
+            "tile": "grass",
+            "x": 4,
+            "y": 16,
+            "width": 6,
+            "height": 3
+          },
+          {
+            "tile": "grass",
+            "x": 11,
+            "y": 16,
+            "width": 9,
+            "height": 3
+          },
+          {
+            "tile": "world-forest",
+            "x": 20,
+            "y": 16,
+            "width": 3,
+            "height": 3
+          },
+          {
+            "tile": "dirt",
+            "x": 23,
+            "y": 16,
+            "width": 1,
+            "height": 5
+          },
+          {
+            "tile": "world-forest",
+            "x": 24,
+            "y": 16,
+            "width": 1,
+            "height": 3
+          },
+          {
+            "tile": "grass",
+            "x": 25,
+            "y": 16,
+            "width": 4,
+            "height": 3
+          },
+          {
+            "tile": "world-forest",
+            "x": 3,
+            "y": 19,
+            "width": 6,
+            "height": 2
+          },
+          {
+            "tile": "grass",
+            "x": 9,
+            "y": 19,
+            "width": 1,
+            "height": 2
+          },
+          {
+            "tile": "grass",
+            "x": 11,
+            "y": 19,
+            "width": 12,
+            "height": 2
+          },
+          {
+            "tile": "grass",
+            "x": 24,
+            "y": 19,
+            "width": 5,
+            "height": 2
+          },
+          {
+            "tile": "world-forest",
+            "x": 3,
+            "y": 21,
+            "width": 3,
+            "height": 3
           },
           {
             "tile": "dirt",
             "x": 6,
-            "y": 7,
-            "width": 10,
+            "y": 21,
+            "width": 18,
             "height": 1
+          },
+          {
+            "tile": "grass",
+            "x": 24,
+            "y": 21,
+            "width": 4,
+            "height": 1
+          },
+          {
+            "tile": "sand",
+            "x": 28,
+            "y": 21,
+            "width": 1,
+            "height": 2
+          },
+          {
+            "tile": "dirt",
+            "x": 6,
+            "y": 22,
+            "width": 1,
+            "height": 2
+          },
+          {
+            "tile": "world-forest",
+            "x": 7,
+            "y": 22,
+            "width": 2,
+            "height": 2
+          },
+          {
+            "tile": "grass",
+            "x": 9,
+            "y": 22,
+            "width": 6,
+            "height": 4
           },
           {
             "tile": "dirt",
             "x": 15,
-            "y": 5,
-            "width": 10,
+            "y": 22,
+            "width": 1,
+            "height": 10
+          },
+          {
+            "tile": "grass",
+            "x": 16,
+            "y": 22,
+            "width": 12,
             "height": 1
           },
           {
-            "tile": "dirt",
-            "x": 15,
+            "tile": "grass",
+            "x": 16,
+            "y": 23,
+            "width": 11,
+            "height": 1
+          },
+          {
+            "tile": "sand",
+            "x": 27,
+            "y": 23,
+            "width": 1,
+            "height": 1
+          },
+          {
+            "tile": "world-forest",
+            "x": 3,
             "y": 24,
-            "width": 11,
+            "width": 6,
+            "height": 2
+          },
+          {
+            "tile": "grass",
+            "x": 16,
+            "y": 24,
+            "width": 10,
+            "height": 2
+          },
+          {
+            "tile": "sand",
+            "x": 26,
+            "y": 24,
+            "width": 1,
+            "height": 2
+          },
+          {
+            "tile": "sand",
+            "x": 5,
+            "y": 26,
+            "width": 2,
             "height": 1
           },
           {
-            "tile": "dirt",
+            "tile": "grass",
+            "x": 7,
+            "y": 26,
+            "width": 8,
+            "height": 1
+          },
+          {
+            "tile": "grass",
+            "x": 16,
+            "y": 26,
+            "width": 9,
+            "height": 2
+          },
+          {
+            "tile": "sand",
             "x": 25,
-            "y": 10,
+            "y": 26,
             "width": 1,
-            "height": 15
+            "height": 2
           },
           {
-            "tile": "dirt",
-            "x": 15,
-            "y": 10,
-            "width": 11,
+            "tile": "sand",
+            "x": 7,
+            "y": 27,
+            "width": 1,
             "height": 1
           },
           {
-            "tile": "bridge",
-            "x": 15,
-            "y": 14,
-            "width": 1,
-            "height": 5
-          },
-          {
-            "tile": "bridge",
-            "x": 25,
-            "y": 14,
-            "width": 1,
-            "height": 5
-          },
-          {
-            "tile": "empty",
-            "x": 0,
-            "y": 31,
-            "width": 32,
+            "tile": "grass",
+            "x": 8,
+            "y": 27,
+            "width": 7,
             "height": 1
           },
           {
-            "tile": "dirt",
-            "x": 15,
-            "y": 31,
-            "width": 1,
+            "tile": "sand",
+            "x": 8,
+            "y": 28,
+            "width": 2,
+            "height": 1
+          },
+          {
+            "tile": "grass",
+            "x": 10,
+            "y": 28,
+            "width": 5,
+            "height": 1
+          },
+          {
+            "tile": "grass",
+            "x": 16,
+            "y": 28,
+            "width": 6,
+            "height": 1
+          },
+          {
+            "tile": "sand",
+            "x": 22,
+            "y": 28,
+            "width": 3,
+            "height": 1
+          },
+          {
+            "tile": "sand",
+            "x": 10,
+            "y": 29,
+            "width": 2,
+            "height": 1
+          },
+          {
+            "tile": "grass",
+            "x": 12,
+            "y": 29,
+            "width": 3,
+            "height": 1
+          },
+          {
+            "tile": "sand",
+            "x": 16,
+            "y": 29,
+            "width": 6,
+            "height": 1
+          },
+          {
+            "tile": "sand",
+            "x": 12,
+            "y": 30,
+            "width": 3,
             "height": 1
           }
         ]
       },
       "entities": [
         {
-          "kind": "demon-guard",
-          "x": 240,
-          "y": 240,
+          "kind": "world-forest-entrance",
+          "x": 96,
+          "y": 368,
+          "parameters": []
+        },
+        {
+          "kind": "world-ruins",
+          "x": 368,
+          "y": 336,
+          "parameters": []
+        },
+        {
+          "kind": "treasure-chest",
+          "x": 128,
+          "y": 304,
           "parameters": [],
-          "dialogue": {
-            "type": "template",
-            "id": 78
-          },
-          "battleEvent": {
-            "enemyId": 8,
-            "once": true,
-            "clear": false
-          }
+          "itemId": 2
+        },
+        {
+          "kind": "treasure-chest",
+          "x": 336,
+          "y": 416,
+          "parameters": [],
+          "itemId": 19
         },
         {
           "kind": "signpost",
           "x": 224,
-          "y": 400,
+          "y": 416,
           "parameters": [],
           "dialogue": {
             "type": "template",
@@ -4804,8 +5479,8 @@
         },
         {
           "kind": "signpost",
-          "x": 384,
-          "y": 336,
+          "x": 176,
+          "y": 192,
           "parameters": [],
           "dialogue": {
             "type": "template",
@@ -4813,58 +5488,99 @@
           }
         },
         {
-          "kind": "world-forest-entrance",
-          "x": 96,
-          "y": 112,
+          "kind": "world-cave",
+          "x": 400,
+          "y": 128,
           "parameters": []
         },
         {
-          "kind": "world-ruins",
+          "kind": "signpost",
           "x": 384,
+          "y": 192,
+          "parameters": [],
+          "dialogue": {
+            "type": "template",
+            "id": 95
+          }
+        },
+        {
+          "kind": "world-cave",
+          "x": 112,
           "y": 80,
           "parameters": []
         },
         {
-          "kind": "treasure-chest",
-          "x": 160,
+          "kind": "signpost",
+          "x": 128,
           "y": 160,
           "parameters": [],
-          "itemId": 2
-        },
-        {
-          "kind": "treasure-chest",
-          "x": 336,
-          "y": 384,
-          "parameters": [],
-          "itemId": 19
+          "dialogue": {
+            "type": "template",
+            "id": 96
+          }
         }
       ],
       "exits": [
         {
           "x": 15,
           "y": 31,
-          "targetStageId": 6,
-          "targetX": 7,
+          "targetStageId": 10,
+          "targetX": 12,
           "targetY": 1,
           "direction": "front"
         },
         {
           "x": 6,
-          "y": 7,
+          "y": 23,
           "targetStageId": 16,
           "targetX": 15,
           "targetY": 27,
           "direction": "back"
         },
         {
-          "x": 24,
-          "y": 5,
+          "x": 23,
+          "y": 21,
           "targetStageId": 17,
           "targetX": 12,
           "targetY": 25,
           "direction": "back"
+        },
+        {
+          "x": 25,
+          "y": 8,
+          "targetStageId": 20,
+          "targetX": 9,
+          "targetY": 15,
+          "direction": "back"
+        },
+        {
+          "x": 7,
+          "y": 5,
+          "targetStageId": 22,
+          "targetX": 9,
+          "targetY": 15,
+          "direction": "back"
         }
-      ]
+      ],
+      "encounter": {
+        "enabled": true,
+        "enemyId": 20,
+        "rate": 7,
+        "enemies": [
+          {
+            "enemyId": 20,
+            "weight": 45
+          },
+          {
+            "enemyId": 21,
+            "weight": 35
+          },
+          {
+            "enemyId": 13,
+            "weight": 20
+          }
+        ]
+      }
     },
     {
       "id": 16,
@@ -5147,26 +5863,26 @@
           "y": 28,
           "targetStageId": 15,
           "targetX": 6,
-          "targetY": 8,
+          "targetY": 24,
           "direction": "front"
         }
       ],
       "encounter": {
         "enabled": true,
-        "enemyId": 1,
-        "rate": 9,
+        "enemyId": 20,
+        "rate": 7,
         "enemies": [
           {
-            "enemyId": 1,
-            "weight": 5
+            "enemyId": 20,
+            "weight": 45
           },
           {
-            "enemyId": 2,
-            "weight": 3
+            "enemyId": 21,
+            "weight": 35
           },
           {
-            "enemyId": 3,
-            "weight": 2
+            "enemyId": 13,
+            "weight": 20
           }
         ]
       }
@@ -5366,11 +6082,30 @@
           "x": 12,
           "y": 26,
           "targetStageId": 15,
-          "targetX": 24,
-          "targetY": 6,
+          "targetX": 23,
+          "targetY": 22,
           "direction": "front"
         }
-      ]
+      ],
+      "encounter": {
+        "enabled": true,
+        "enemyId": 20,
+        "rate": 7,
+        "enemies": [
+          {
+            "enemyId": 20,
+            "weight": 45
+          },
+          {
+            "enemyId": 21,
+            "weight": 35
+          },
+          {
+            "enemyId": 13,
+            "weight": 20
+          }
+        ]
+      }
     },
     {
       "id": 18,
@@ -5457,9 +6192,9 @@
         {
           "x": 9,
           "y": 16,
-          "targetStageId": 2,
-          "targetX": 5,
-          "targetY": 11,
+          "targetStageId": 10,
+          "targetX": 6,
+          "targetY": 18,
           "direction": "front"
         },
         {
@@ -5641,9 +6376,9 @@
         {
           "x": 9,
           "y": 16,
-          "targetStageId": 2,
-          "targetX": 10,
-          "targetY": 11,
+          "targetStageId": 15,
+          "targetX": 25,
+          "targetY": 9,
           "direction": "front"
         },
         {
@@ -5832,9 +6567,9 @@
         {
           "x": 9,
           "y": 16,
-          "targetStageId": 2,
-          "targetX": 15,
-          "targetY": 18,
+          "targetStageId": 15,
+          "targetX": 7,
+          "targetY": 6,
           "direction": "front"
         },
         {

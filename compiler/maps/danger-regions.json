@@ -579,32 +579,52 @@
     "church": 98,
     "alchemy": 99
   },
-  "entryCoordinates": [
-    {
-      "x": 5,
-      "y": 10
-    },
-    {
-      "x": 10,
-      "y": 10
-    },
-    {
-      "x": 15,
-      "y": 17
-    }
-  ],
-  "warningCoordinates": [
-    {
-      "x": 4,
-      "y": 10
-    },
-    {
-      "x": 9,
-      "y": 12
-    },
-    {
-      "x": 14,
-      "y": 19
-    }
-  ]
+  "worldEntrances": {
+    "normal": [
+      {
+        "stageId": 2,
+        "x": 4,
+        "y": 3,
+        "warningX": 5,
+        "warningY": 4
+      },
+      {
+        "stageId": 2,
+        "x": 26,
+        "y": 6,
+        "warningX": 25,
+        "warningY": 8
+      },
+      {
+        "stageId": 2,
+        "x": 26,
+        "y": 19,
+        "warningX": 25,
+        "warningY": 18
+      }
+    ],
+    "large": [
+      {
+        "stageId": 10,
+        "x": 6,
+        "y": 17,
+        "warningX": 5,
+        "warningY": 19
+      },
+      {
+        "stageId": 15,
+        "x": 25,
+        "y": 8,
+        "warningX": 24,
+        "warningY": 12
+      },
+      {
+        "stageId": 15,
+        "x": 7,
+        "y": 5,
+        "warningX": 8,
+        "warningY": 10
+      }
+    ]
+  }
 }

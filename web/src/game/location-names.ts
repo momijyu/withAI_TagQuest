@@ -2,6 +2,7 @@ import type { SceneData } from '../codec/scenes';
 import { bountyCatalog } from '../data/bounties';
 import catalog from '../data/scene-catalog.json';
 import { dialogueTemplates } from '../data/interactions';
+import { encounterRecommendation } from '../data/encounters/region-levels';
 
 /** 場所名はWeb側で推定する。マップIDの変更やNFCの名前データに依存しない。 */
 export function inferLocationName(scene: SceneData): string {
@@ -38,6 +39,8 @@ export function inferLocationName(scene: SceneData): string {
 export function sceneRecommendation(scene: SceneData): {min:number;max:number}|null {
   const bounty=bountyCatalog.find(b=>scene.entities.some(e=>e.battleEvent?.enemyId===b.enemyId));
   if(bounty) return {min:bounty.recommendedLevel,max:bounty.recommendedLevel};
+  const region = encounterRecommendation(scene.encounter);
+  if (region) return region;
   const tiles=new Set(Array.from(scene.tiles,id=>catalog.tiles[id]));
   if(tiles.has('bog-ground')) return {min:15,max:22};
   if(tiles.has('ice-ground')) return {min:25,max:35};

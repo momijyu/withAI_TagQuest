@@ -107,7 +107,8 @@ Path(sys.argv[2]).write_bytes(binary)`, source, output, codec], { cwd: root });
     assert.ok(path, `route to ${x},${y}`);
     for (const direction of path) assert.equal(game.move(direction), true);
   }
-  walkTo(192, 192);
+  const caveEntrance=scenes.find(scene=>scene.id===2).exits.find(exit=>exit.targetStageId===4);
+  walkTo(caveEntrance.x*16, caveEntrance.y*16);
   assert.equal(game.move('back'), true);
   assert.equal(game.scene.id, 4);
   assert.deepEqual(game.position, { x: 144, y: 224 });
@@ -117,11 +118,12 @@ Path(sys.argv[2]).write_bytes(binary)`, source, output, codec], { cwd: root });
   walkTo(144, 224);
   assert.equal(game.move('front'), true);
   assert.equal(game.scene.id, 2);
-  assert.deepEqual(game.position, { x: 192, y: 192 });
+  assert.deepEqual(game.position, { x: caveEntrance.x*16, y: caveEntrance.y*16 });
   assert.equal(game.move('back'), true); assert.equal(game.scene.id, 4);
   assert.deepEqual(world.stages.find(stage => stage.id === 4).encounter.enemies.map(entry => entry.enemyId), [5, 6, 7, 10]);
   assert.equal(game.move('front'), true); assert.equal(game.scene.id, 2);
-  walkTo(368, 64); // in front of the demon castle, across the river bridge
+  const castleEntrance=scenes.find(scene=>scene.id===2).exits.find(exit=>exit.targetStageId===5);
+  walkTo(castleEntrance.x*16, castleEntrance.y*16); // in front of the castle, across the river
   assert.equal(game.move('back'), true); assert.equal(game.scene.id, 5);
   assert.deepEqual(game.position, { x: 128, y: 256 });
   walkTo(128, 80); // in front of the sample boss
@@ -146,7 +148,7 @@ Path(sys.argv[2]).write_bytes(binary)`, source, output, codec], { cwd: root });
   assert.equal(reachable(demonCastleStagePreview, demonCastleStagePreview.spawn).size, openCells, 'all open hall cells are reachable');
   assert.equal(game.encounter, null, 'walking alone does not trigger the NPC boss battle');
   walkTo(128, 256); assert.equal(game.move('front'), true); assert.equal(game.scene.id, 2);
-  assert.deepEqual(game.position, { x: 368, y: 64 });
+  assert.deepEqual(game.position, { x: castleEntrance.x*16, y: castleEntrance.y*16 });
   assert.equal(game.move('back'), true); assert.equal(game.scene.id, 5);
   const withInteraction = clone(world);
   withInteraction.stages.find(stage => stage.id === 5).entities[0].dialogue = { type: 'custom', text: '古い玉座だ。' };
@@ -180,14 +182,15 @@ Path(sys.argv[2]).write_bytes(binary)`, source, output, codec], { cwd: root });
   }
   walkClearTo(96,144);clearGame.move('front');assert.equal(clearGame.scene.id,1);
   walkClearTo(192,288);clearGame.move('front');assert.equal(clearGame.scene.id,2);
-  walkClearTo(368,64);clearGame.move('back');assert.equal(clearGame.scene.id,5);
+  walkClearTo(castleEntrance.x*16,castleEntrance.y*16);clearGame.move('back');assert.equal(clearGame.scene.id,5);
   walkClearTo(128,80);clearGame.move('back');clearGame.interact();assert.equal(clearGame.message.speaker,'魔王');clearGame.interact();
   assert.equal(clearGame.battle.enemy.id,4);assert.equal(clearGame.battle.enemyAttackMultiplier,1);
   win(clearGame);assert.equal(clearGame.cleared,true);assert.match(clearGame.message.text,/GAME CLEAR/);
   assert.ok(!clearGame.visibleEntities.some(entity=>entity.kind==='demon-lord'));assert.equal(clearGame.move('front'),false);
   clearGame.interact(); assert.equal(clearGame.message,null);
   walkClearTo(128,256); clearGame.move('front'); assert.equal(clearGame.scene.id,2); assert.equal(clearGame.cleared,true);
-  walkClearTo(128,240); clearGame.move('back'); assert.equal(clearGame.scene.id,1); assert.equal(clearGame.cleared,true);
+  const townEntrance=scenes.find(scene=>scene.id===2).exits.find(exit=>exit.targetStageId===1);
+  walkClearTo(townEntrance.x*16,townEntrance.y*16); clearGame.move('back'); assert.equal(clearGame.scene.id,1); assert.equal(clearGame.cleared,true);
   clearGame.reset();assert.equal(clearGame.cleared,false);assert.equal(clearGame.scene.id,0);
   assert.ok(clearGame.status.level===1);
   console.log('Cave: pixel materials, all floor routes, single-cell doorway, wall blocking, field round trips and no default enemies passed.');

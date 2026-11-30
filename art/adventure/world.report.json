@@ -1,15 +1,15 @@
 {
   "format": "TQ v15 experimental",
-  "binary_bytes": 1493,
-  "base64url_chars": 1991,
+  "binary_bytes": 1538,
+  "base64url_chars": 2051,
   "base_url": "https://tag-quest-kappa.vercel.app/",
-  "final_url_bytes": 2027,
+  "final_url_bytes": 2087,
   "binary_target_bytes": 300,
-  "remaining_to_binary_target_bytes": -1193,
+  "remaining_to_binary_target_bytes": -1238,
   "includes_ndef_overhead": true,
-  "ndef_tlv_bytes": 2032,
+  "ndef_tlv_bytes": 2092,
   "ntag215_ndef_capacity_bytes": 496,
-  "remaining_ntag215_bytes": -1536,
+  "remaining_ntag215_bytes": -1596,
   "stages": [
     {
       "id": 0,
@@ -70,25 +70,25 @@
       "height": 24,
       "floor_bytes": {
         "RAW": 392,
-        "RLE": 157,
-        "RECT": 235
+        "RLE": 241,
+        "RECT": 202
       },
-      "selected_codec": "RLE",
+      "selected_codec": "RECT",
       "header_bytes": 9,
       "entity_count": 10,
       "entity_bytes": 20,
       "interaction_bytes": 12,
       "exit_bytes": 24,
       "encounter_bytes": 8,
-      "stage_bytes": 230,
+      "stage_bytes": 275,
       "tile_counts": {
-        "grass": 110,
-        "bridge": 1,
-        "forest-ground": 1,
-        "sea": 523,
-        "sand": 67,
-        "world-mountain": 41,
-        "world-forest": 25
+        "grass": 296,
+        "dirt": 60,
+        "bridge": 2,
+        "sea": 264,
+        "sand": 76,
+        "world-mountain": 36,
+        "world-forest": 34
       }
     },
     {
@@ -424,7 +424,7 @@
   ],
   "binary_bytes_by_floor_codec": {
     "RAW": 3748,
-    "RLE": 2180,
-    "RECT": 1571
+    "RLE": 2264,
+    "RECT": 1538
   }
 }

@@ -33,7 +33,8 @@ try {
     // Strong test stats isolate map/event correctness from the separately tested combat balance.
     const game = createWorldGame(scenes, 0, () => 0.999999, { player: { ...playerConfig, stats: { hp: 999, attack: 40, defense: 99 } } });
     const drain = () => { for (let n = 0; game.message && !game.encounter; n++) { assert.ok(n < 20); game.interact(); } };
-    const sceneAt = id => id === game.scene.id ? { ...game.scene, entities: game.visibleEntities } : game.stages.find(s => s.id === id);
+    const visitedScenes = new Map();
+    const sceneAt = id => id === game.scene.id ? { ...game.scene, entities: game.visibleEntities } : visitedScenes.get(id) ?? game.stages.find(s => s.id === id);
     function travel(goal) {
       const queue = [{ id: game.scene.id, ...game.position, parent: -1 }], seen = new Set();
       for (let i = 0; i < queue.length; i++) {
@@ -44,6 +45,7 @@ try {
           const route = []; let index = i;
           while (queue[index].parent !== -1) { route.push(queue[index]); index = queue[index].parent; }
           for (const step of route.reverse()) {
+            visitedScenes.set(game.scene.id, { ...game.scene, entities: game.visibleEntities });
             assert.equal(game.move(step.direction), true, `${size}: a real movement follows the authored route`); drain();
             assert.equal(game.scene.id, step.id); assert.deepEqual(game.position, { x: step.x, y: step.y });
           }
@@ -61,9 +63,9 @@ try {
           queue.push({ id, ...next, direction, parent: i });
         }
       }
-      assert.fail(`${size}: no playable route to the target`);
+      assert.fail(`${size}: no playable route to the target from ${game.scene.id} at ${JSON.stringify(game.position)}`);
     }
-    for (const scene of scenes) travel(p => p.id === scene.id && 'front');
+    for (const scene of scenes.filter(scene => size !== 'large' || scene.id !== 5)) travel(p => p.id === scene.id && 'front');
     function winBattle() {
       const expectedAttacks = Math.ceil(game.battle.enemyHp / Math.max(1, game.battle.player.stats.attack - game.battle.enemy.stats.defense));
       for (let turn = 0; game.battle.phase !== 'victory'; turn++) {
@@ -73,13 +75,12 @@ try {
       game.finishEncounter('victory');
     }
     if (size === 'large') {
-      const bridge = scenes.find(scene => scene.id === 15);
+      const bridge = scenes.find(scene => scene.id === 10);
       const guard = bridge.entities.find(entity => entity.kind === 'demon-guard');
       assert.equal(guard.battleEvent.clear, false);
       assert.equal(canStand(bridge, guard), false, 'the guard blocks the central bridge until defeated');
-      assert.equal(canStand(bridge, { x: 25 * 16, y: 15 * 16 }), true, 'the eastern bridge provides a peaceful detour');
-      const weak = createWorldGame(scenes.map(scene => scene.id === 15
-        ? { ...scene, spawn: { x: 15 * 16, y: 16 * 16 } } : scene), 15, () => 0.999999,
+      const weak = createWorldGame(scenes.map(scene => scene.id === bridge.id
+        ? { ...scene, spawn: { x: guard.x, y: guard.y + 16 } } : scene), bridge.id, () => 0.999999,
         { player: { ...playerConfig, stats: { hp: 1, attack: 0, defense: 0 } } });
       assert.equal(weak.move('back'), false); weak.interact(); weak.interact();
       assert.equal(weak.encounter.enemyId, 8);
@@ -104,7 +105,7 @@ try {
       assert.equal(canStand({ ...bridge, entities: game.visibleEntities }, guard), true, 'victory opens the short bridge');
       assert.equal(game.inventory.find(item => item.itemId === 19)?.count, 2);
       assert.equal(game.inventory.find(item => item.itemId === 2)?.count, 1);
-      travel(p => p.id === 16 && 'front'); travel(p => p.id === 15 && 'front');
+      travel(p => p.id === 5 && 'front'); travel(p => p.id === bridge.id && 'front');
       assert.ok(!game.visibleEntities.some(entity => entity.kind === 'demon-guard'), 'the bridge guard does not respawn on return');
     }
     function talk(role) {
@@ -153,11 +154,11 @@ try {
     talk('forest'); if (size === 'large') { talk('north-king'); talk(60); talk(63); }
     assert.match(game.story.objective, /灯火は戻った/);
     travel(p => p.id === 0 && 'front'); assert.equal(game.cleared, true, 'the cleared world remains explorable');
-    game.reset(); assert.equal(game.cleared, false); assert.equal(game.scene.id, 0); assert.deepEqual(game.inventory, []);
+    game.reset(); visitedScenes.clear(); assert.equal(game.cleared, false); assert.equal(game.scene.id, 0); assert.deepEqual(game.inventory, []);
     assert.match(game.story.objective, /王様に挨拶/);
     if (size === 'large') {
-      travel(p => p.id === 15 && 'front');
-      assert.ok(game.visibleEntities.some(entity => entity.kind === 'demon-guard'), 'reset restores the optional bridge battle');
+      travel(p => p.id === 10 && 'front');
+      assert.ok(game.visibleEntities.some(entity => entity.kind === 'demon-guard'), 'reset restores the castle guard');
     }
   }
   const smallLock = JSON.parse(readFileSync(join(root, 'web/scripts/small-world-lock.json'), 'utf8'));
@@ -172,10 +173,10 @@ try {
   const caves = worlds[1].stages.filter(stage => stage.name === 'cave' || stage.name.includes('洞窟'));
   assert.equal(caves.length, 2); assert.notDeepEqual(caves[0].floor, caves[1].floor);
   const east = worlds[1].stages.find(stage => stage.id === 10);
-  assert.equal(east.entities.find(e => e.x === 24 * 16 && e.y === 22 * 16).kind, 'world-ruins');
-  assert.equal(east.exits.find(e => e.x === 24 && e.y === 22).targetStageId, 11);
-  assert.equal(east.entities.find(e => e.x === 8 * 16 && e.y === 27 * 16).kind, 'world-town');
-  assert.equal(east.exits.find(e => e.x === 8 && e.y === 27).targetStageId, 13);
+  assert.equal(east.entities.find(e => e.x === 21 * 16 && e.y === 24 * 16).kind, 'world-ruins');
+  assert.equal(east.exits.find(e => e.x === 21 && e.y === 24).targetStageId, 11);
+  assert.equal(east.entities.find(e => e.x === 8 * 16 && e.y === 26 * 16).kind, 'world-town');
+  assert.equal(east.exits.find(e => e.x === 8 && e.y === 26).targetStageId, 13);
   assert.ok(!worlds[1].stages.find(s => s.id === 14).encounter, 'the flower garden is a peaceful optional stop');
   assert.equal(worlds[1].stages.find(s => s.id === 8).entities.find(e => e.kind === 'signpost').dialogue.id, 66);
   assert.equal(worlds[1].stages.find(s => s.id === 14).entities.find(e => e.kind === 'signpost').dialogue.id, 71);
@@ -222,11 +223,13 @@ try {
       const budget = nfcBudget(encoded.bytes, defaultPublicBase(), 496, 5), scenes = readGameHash(new URL(budget.url).hash);
       assert.equal(scenes[0].encounter.rate, size === 'small' ? 1 : 0.01, `${size}: the king's configured rate survives URL replay`);
       for (const id of size === 'large' ? [3, 8, 16] : [3]) {
-        assert.equal(scenes.find(scene => scene.id === id).encounter.rate, size === 'small' ? 12 : size === 'large' ? 9 : 6,
+        const largeRate = id === 8 ? 5 : id === 16 ? 7 : 9;
+        assert.equal(scenes.find(scene => scene.id === id).encounter.rate, size === 'small' ? 12 : size === 'large' ? largeRate : 6,
           `${size}: forest exploration uses its configured rate without changing the normal/small worlds`);
       }
       for (const id of size === 'large' ? [4, 9] : [4]) {
-        assert.equal(scenes.find(scene => scene.id === id).encounter.rate, size === 'small' ? 14 : size === 'large' ? 12 : 8,
+        const largeRate = id === 9 ? 6 : 12;
+        assert.equal(scenes.find(scene => scene.id === id).encounter.rate, size === 'small' ? 14 : size === 'large' ? largeRate : 8,
           `${size}: cave exploration uses its configured rate without changing the normal/small worlds`);
       }
       assert.equal(scenes.length, world.stages.length);
@@ -250,19 +253,16 @@ try {
         for (const id of size === 'large' ? [0, 12] : [0]) {
           for (let x = 1; x <= 3; x++) assert.equal(tiles(id, x, 6), 0, 'the partition has been removed, revealing marble');
         }
-        for (let y = 2; y <= 20; y++) for (let x = 25; x <= 30; x++) assert.equal(tiles(2, x, y), 14, 'the inaccessible eastern island is sea');
-        for (const [x, y] of [[19, 8], [19, 9], [20, 9], [19, 10], [20, 10], [1, 15]]) assert.equal(tiles(2, x, y), 14, 'isolated sandbars and the western false exit are sea');
-        assert.equal(tiles(2, 2, 15), 15, 'the coast continues with sand instead of a grass projection');
+        assert.equal(tiles(2, 0, 0), 14, 'the area outside the continent is sea');
+        assert.equal(tiles(2, 18, 12), 11, 'the starter continent has a marked river crossing');
       }
       if (size === 'large') {
         assert.equal(tiles(7, 12, 7), 11, 'the northern market has a wooden bridge across the moat');
         for (let y = 3; y <= 17; y++) assert.equal(tiles(8, 19, y), 8, 'the eastern forest path reaches the southern main road');
         for (let y = 6; y <= 17; y++) assert.equal(tiles(8, 5, y), 8, 'flowers do not overwrite the western forest path');
-        for (let x = 0; x <= 24; x++) assert.ok([8, 11].includes(tiles(10, x, 16)), 'the east-west road and bridge reach the T junction');
-        assert.equal(tiles(10, 24, 16), 8);
-        for (let x = 25; x <= 31; x++) assert.notEqual(tiles(10, x, 16), 8, 'there is no misleading road through the eastern coastline');
-        assert.equal(tiles(2, 23, 3), 15, 'the northern shore has no leftover grass square');
-        for (const [x, y] of [[20, 6], [21, 6], [21, 5], [22, 5], [23, 5], [23, 4]]) assert.equal(tiles(2, x, y), 8, 'a dirt road leads from the bridge to the exit');
+        for (let x = 0; x <= 26; x++) assert.equal(tiles(10, x, 20), 8, 'the east-west road reaches the castle junction');
+        for (let y = 9; y <= 13; y++) assert.equal(tiles(10, 26, y), 11, 'the guard protects the only bridge to the castle');
+        for (let y = 0; y <= 12; y++) assert.equal(tiles(2, 24, y), 8, 'the northern road leads to the next continent');
         assert.ok(scenes.find(s => s.id === 2).entities.some(e => e.kind === 'signpost' && e.dialogue?.id === 70));
         assert.ok(scenes.find(s => s.id === 9).entities.some(e => e.kind === 'treasure-chest' && e.x >= 192 && e.x < 304 && e.y >= 160 && e.y < 224), 'the central crystal chamber rewards exploration');
       }
